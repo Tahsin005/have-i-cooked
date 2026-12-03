@@ -2,7 +2,6 @@ import React, { useState, useRef, useEffect, useCallback } from "react";
 import {
   MessageSquare,
   X,
-  Sparkles,
   ChevronDown,
   RotateCcw,
   User,
@@ -32,7 +31,7 @@ const QA_MAP: Record<string, QA> = {
     id: "about_yourself",
     question: "Tell me about yourself",
     answer:
-      "I'm **MD. Tahsin Ferdous**, a Full Stack Developer from Bangladesh 🇧🇩. I specialize in backend development with **Python, Django & DRF**, while also building modern frontends using **React.js & Next.js**. I've shipped production-grade SaaS apps, payment systems, workflow automation tools, and microservices.",
+      "I'm **MD. Tahsin Ferdous**, a software engineer based in Dhaka. Most of my work is on the backend with **Python, Django & DRF**, alongside **Go**, **Node.js**, and **React/Next.js** on the frontend. I've worked on production SaaS billing, async job pipelines, and microservices.",
     category: "About",
     followUps: ["about_dev_type", "about_stack", "exp_affpilot"],
   },
@@ -40,7 +39,7 @@ const QA_MAP: Record<string, QA> = {
     id: "about_dev_type",
     question: "What kind of developer are you?",
     answer:
-      "I'm a **Full Stack Developer** with a strong **backend focus**. I love designing scalable APIs, backend architecture, async systems, and distributed applications — while staying comfortable building polished React frontends.",
+      "I'm a **Full Stack Developer** with a **backend focus**. I spend most of my time designing REST/gRPC APIs, database schemas, and async worker systems, and I build React/Next.js interfaces when shipping full products.",
     category: "About",
     followUps: ["about_stack", "backend_django", "career_role"],
   },
@@ -48,7 +47,7 @@ const QA_MAP: Record<string, QA> = {
     id: "about_stack",
     question: "What technologies do you use?",
     answer:
-      "My core stack includes:\n\n🐍 **Python** · Django · DRF\n⚛️ **React.js** · Next.js\n🟢 **Node.js** · Express.js\n🗄️ **PostgreSQL** · MongoDB · Redis\n🐇 **RabbitMQ** · Docker · Git\n\nI've also worked with Golang, gRPC, Stripe, Shopify APIs, and various third-party integrations.",
+      "My day-to-day stack:\n\n• **Backend:** Python, Django, DRF, Go, Node.js, Express\n• **Frontend:** React, Next.js, TypeScript, Tailwind CSS\n• **Data & Queues:** PostgreSQL, MongoDB, Redis, RabbitMQ\n• **Infra:** Docker, Nginx, Linux, Git\n\nI've also integrated gRPC, Stripe, SSLCOMMERZ, and Shopify APIs.",
     category: "About",
     followUps: ["backend_django", "db_which", "api_third_party"],
   },
@@ -58,7 +57,7 @@ const QA_MAP: Record<string, QA> = {
     id: "exp_affpilot",
     question: "Tell me about AffPilot",
     answer:
-      "At **AffPilot** I worked as a **Junior Software Engineer**, helping build and scale SaaS products for **1,000+ active users**. My work included backend dev, CMS features, payment integrations, workflow automation via RabbitMQ, security improvements (reCAPTCHA, rate limiting), Dockerization, and full-stack collaboration.",
+      "At **AffPilot**, I worked as a **Jr. Software Engineer** on SaaS products serving **1,000+ active users**. I built CMS publishing integrations, a centralized payment layer, RabbitMQ background workflows, rate limiting/reCAPTCHA security, and Dockerized deployments.",
     category: "Experience",
     followUps: ["exp_contribution", "exp_challenges", "payments_gateways"],
   },
@@ -66,7 +65,7 @@ const QA_MAP: Record<string, QA> = {
     id: "exp_contribution",
     question: "Biggest contribution at AffPilot?",
     answer:
-      "My biggest contribution was building **workflow automation** using **RabbitMQ-powered background processing**, dramatically reducing manual operations. I also designed a **centralized payment system** shared across multiple SaaS products.",
+      "Moving long-running content generation and publishing tasks onto **RabbitMQ background workers**, and building a **centralized payment system** shared across multiple AffPilot products.",
     category: "Experience",
     followUps: ["backend_rabbitmq", "payments_gateways", "exp_challenges"],
   },
@@ -74,7 +73,7 @@ const QA_MAP: Record<string, QA> = {
     id: "exp_challenges",
     question: "What challenges did you solve?",
     answer:
-      "Key challenges I tackled:\n\n⚡ Processing long-running tasks **asynchronously**\n💳 Integrating **multiple payment gateways**\n🔗 Managing third-party publishing APIs\n🔒 Improving **application security**\n📐 Designing scalable backend architecture",
+      "Main engineering problems I worked on:\n\n• Offloading slow tasks to **async RabbitMQ queues**\n• Handling **idempotent webhooks** across multiple payment gateways\n• Maintaining reliability with third-party CMS APIs (Shopify, WordPress)\n• Adding rate limiting and abuse protection in production",
     category: "Experience",
     followUps: ["backend_rabbitmq", "payments_security", "api_third_party"],
   },
@@ -84,7 +83,7 @@ const QA_MAP: Record<string, QA> = {
     id: "proj_proud",
     question: "Most proud project?",
     answer:
-      "The **AffPilot SaaS platform** 🏆. It's where backend engineering, payment systems, third-party integrations, workflow automation, and production deployment all came together in one large-scale product serving real users.",
+      "**AffPilot** in production, and **E-Commerce Microservices** for systems design. AffPilot taught me how real billing, queues, and third-party APIs behave under live users.",
     category: "Projects",
     followUps: ["exp_affpilot", "proj_northwind", "proj_microservices"],
   },
@@ -92,7 +91,7 @@ const QA_MAP: Record<string, QA> = {
     id: "proj_northwind",
     question: "Tell me about Northwind",
     answer:
-      "**Northwind** is a full-stack e-commerce platform built with **React, Node.js & PostgreSQL**. It features:\n\n🔐 Role-based authentication\n💬 Live support via **Stream Chat & Video**\n💳 Secure payments with **Polar**\n🖼️ Image management via **ImageKit**\n🐛 Production monitoring with **Sentry**",
+      "**Northwind** is a full-stack e-commerce app built with **React, Express, and PostgreSQL**. It includes role-based admin inventory, **Polar** checkout, **Stream** chat/video support, ImageKit uploads, and Sentry monitoring.",
     category: "Projects",
     followUps: ["proj_microservices", "payments_gateways", "about_stack"],
   },
@@ -100,7 +99,7 @@ const QA_MAP: Record<string, QA> = {
     id: "proj_microservices",
     question: "Tell me about your microservices project",
     answer:
-      "A backend-only e-commerce platform built as **Node.js microservices**. Each service handles a separate responsibility — users, products, carts, orders, payments. Services communicate via **gRPC & RabbitMQ**, with **Redis** for caching.",
+      "It's a **Node.js microservices** e-commerce backend splitting users, products, carts, orders, and payments behind an API gateway. Services talk over **gRPC** for sync calls and **RabbitMQ** for async events, with **Redis** caching.",
     category: "Projects",
     followUps: ["proj_why_microservices", "backend_rabbitmq", "backend_redis"],
   },
@@ -108,7 +107,7 @@ const QA_MAP: Record<string, QA> = {
     id: "proj_why_microservices",
     question: "Why build microservices?",
     answer:
-      "I wanted **hands-on experience with distributed systems**. Building it taught me service boundaries, API gateways, async messaging, caching, and inter-service communication — all critical skills for large-scale engineering.",
+      "To get hands-on practice with service boundaries, gRPC contracts, async event propagation, and cache invalidation rather than just reading about them.",
     category: "Projects",
     followUps: ["backend_rabbitmq", "backend_redis", "learn_currently"],
   },
@@ -118,7 +117,7 @@ const QA_MAP: Record<string, QA> = {
     id: "backend_django",
     question: "Why do you prefer Django?",
     answer:
-      "Django lets me build **secure, scalable apps quickly** 🚀. Django REST Framework provides excellent tools for APIs while keeping the code organized and maintainable. The batteries-included philosophy saves enormous development time.",
+      "Django + DRF gives me solid ORM migrations, auth, admin tooling, and clean serializer validation out of the box, which lets me ship reliable APIs fast without reinventing boilerplate.",
     category: "Backend",
     followUps: ["backend_node", "api_rest", "about_stack"],
   },
@@ -126,7 +125,7 @@ const QA_MAP: Record<string, QA> = {
     id: "backend_node",
     question: "When would you choose Node.js?",
     answer:
-      "I'd choose **Node.js** when:\n\n✅ JavaScript is already used across the stack\n✅ Building lightweight microservices\n✅ Real-time applications are needed\n\nBut **Django** remains my go-to for feature-rich backend systems.",
+      "I pick **Node.js** when sharing TypeScript types with a Next.js/React frontend, building lightweight real-time WebSocket/gRPC services, or writing quick CLI tools.",
     category: "Backend",
     followUps: ["backend_django", "proj_microservices", "about_stack"],
   },
@@ -134,7 +133,7 @@ const QA_MAP: Record<string, QA> = {
     id: "backend_rabbitmq",
     question: "Why use RabbitMQ?",
     answer:
-      "**RabbitMQ** allows time-consuming tasks to run **asynchronously** instead of blocking user requests. This dramatically improves application responsiveness and horizontal scalability.",
+      "**RabbitMQ** decouples slow work (emails, webhooks, content jobs) from the HTTP request cycle so API endpoints stay fast and retries can be handled cleanly.",
     category: "Backend",
     followUps: ["backend_redis", "backend_docker", "exp_contribution"],
   },
@@ -142,7 +141,7 @@ const QA_MAP: Record<string, QA> = {
     id: "backend_redis",
     question: "Why Redis?",
     answer:
-      "**Redis** is excellent for:\n\n⚡ Caching frequently accessed data\n📉 Reducing database load\n🔑 Storing sessions\n⚙️ Supporting background task systems\n\nIt's an essential tool in any high-performance backend stack.",
+      "I use **Redis** for hot-read caching, rate limiting, session state, and backing job queues like BullMQ.",
     category: "Backend",
     followUps: ["db_which", "backend_rabbitmq", "backend_docker"],
   },
@@ -150,7 +149,7 @@ const QA_MAP: Record<string, QA> = {
     id: "backend_docker",
     question: "Have you worked with Docker?",
     answer:
-      "Yes! I've **containerized applications and services** using Docker to simplify deployment and ensure consistent environments across development and production.",
+      "Yes. I containerize services with Docker and Docker Compose so local dev, worker queues, and production deployments run with identical dependencies.",
     category: "Backend",
     followUps: ["backend_rabbitmq", "exp_affpilot", "learn_currently"],
   },
@@ -160,7 +159,7 @@ const QA_MAP: Record<string, QA> = {
     id: "payments_gateways",
     question: "Which payment gateways?",
     answer:
-      "I've integrated:\n\n💳 **Stripe** — for international payments\n🇧🇩 **SSLCOMMERZ** — for local Bangladeshi payments\n\nBoth with secure webhook handling and idempotent transaction processing.",
+      "I've integrated **Stripe** for international billing and **SSLCOMMERZ** for local Bangladeshi payments, plus **Polar** in personal projects.",
     category: "Payments",
     followUps: ["payments_security", "api_third_party", "exp_contribution"],
   },
@@ -168,7 +167,7 @@ const QA_MAP: Record<string, QA> = {
     id: "payments_security",
     question: "How do you handle payment security?",
     answer:
-      "I've implemented **secure payment flows**, webhook handling, and **idempotent payment processing** to avoid duplicate transactions — critical for any production-grade payment system.",
+      "Signature verification on webhooks, **idempotency keys** to prevent duplicate charges on retries, and keeping all price/entitlement checks server-side.",
     category: "Payments",
     followUps: ["payments_gateways", "exp_challenges", "api_rest"],
   },
@@ -178,7 +177,7 @@ const QA_MAP: Record<string, QA> = {
     id: "api_third_party",
     question: "Third-party API experience?",
     answer:
-      "Yes! I've integrated:\n\n🛍️ **Shopify** · WordPress · Blogger\n💳 Stripe · SSLCOMMERZ\n📡 Stream SDK · ImageKit · Polar\n🤖 Google reCAPTCHA\n\nAnd more across different projects.",
+      "I've worked with **Shopify**, **WordPress**, **Blogger**, **Stripe**, **SSLCOMMERZ**, **Stream SDK**, **ImageKit**, **Polar**, and **Google reCAPTCHA**.",
     category: "APIs",
     followUps: ["api_rest", "payments_gateways", "about_stack"],
   },
@@ -186,7 +185,7 @@ const QA_MAP: Record<string, QA> = {
     id: "api_rest",
     question: "Do you design REST APIs?",
     answer:
-      "Absolutely — designing **clean, maintainable REST APIs** is one of my strongest skills. I focus on:\n\n🔐 Authentication · Validation\n❌ Error handling · Pagination\n🔍 Filtering · Proper HTTP status codes",
+      "Yes. I focus on predictable resource endpoints, strict request validation, proper HTTP status codes, pagination, and clear error payloads.",
     category: "APIs",
     followUps: ["backend_django", "db_which", "api_third_party"],
   },
@@ -196,7 +195,7 @@ const QA_MAP: Record<string, QA> = {
     id: "db_which",
     question: "Which databases do you use?",
     answer:
-      "Primarily **PostgreSQL** and **MongoDB**. I also use **Redis** for caching. I choose based on the use case — PostgreSQL for relational structured data, MongoDB for flexible schemas.",
+      "**PostgreSQL** is my default for relational data and transactions; **MongoDB** when documents are genuinely flexible; **Redis** for caching and queues.",
     category: "Databases",
     followUps: ["backend_redis", "api_rest", "about_stack"],
   },
@@ -206,7 +205,7 @@ const QA_MAP: Record<string, QA> = {
     id: "cp_achievements",
     question: "Competitive programming achievements?",
     answer:
-      "🏆 **Codeforces Pupil**\n⭐ **3-Star CodeChef** programmer\n🎓 **Two-time ICPC Dhaka Regional Onsite Contestant**\n\nCompetitive programming sharpened my problem-solving and ability to write efficient code under time pressure.",
+      "• **2× ICPC Dhaka Regional Onsite Contestant** (2024 & 2025)\n• **2,000+ problems solved** across online judges\n• **Codeforces Pupil** & **CodeChef 3-Star**\n• Problem setter for our intra-university programming contest",
     category: "Competitive Programming",
     followUps: ["cp_how_helped", "work_debug", "career_strength"],
   },
@@ -214,7 +213,7 @@ const QA_MAP: Record<string, QA> = {
     id: "cp_how_helped",
     question: "How did CP help you as an engineer?",
     answer:
-      "It improved my **problem-solving skills**, algorithmic thinking, debugging ability, and writing **efficient code under time constraints** — all of which directly translate to better real-world engineering.",
+      "It made me comfortable reading tricky edge cases, reasoning about time/memory complexity, and debugging under pressure.",
     category: "Competitive Programming",
     followUps: ["cp_achievements", "work_debug", "career_strength"],
   },
@@ -224,7 +223,7 @@ const QA_MAP: Record<string, QA> = {
     id: "learn_currently",
     question: "What are you currently learning?",
     answer:
-      "I'm continuously improving my **backend architecture skills** while learning more about:\n\n☁️ **Cloud deployment** (AWS/GCP)\n🛠️ **DevOps** practices\n📐 Scalable software design patterns\n🌐 Distributed systems at scale",
+      "Deeper **distributed systems** patterns, **Go** backend services, cloud infrastructure (AWS), and CI/CD automation.",
     category: "Learning",
     followUps: ["learn_how", "backend_docker", "career_5years"],
   },
@@ -232,7 +231,7 @@ const QA_MAP: Record<string, QA> = {
     id: "learn_how",
     question: "How do you learn new technologies?",
     answer:
-      "My learning approach:\n\n📖 **Official documentation** first\n🔬 **Build small projects** to experiment\n🚀 **Apply in real-world** larger applications\n\nHands-on building is always the most effective teacher.",
+      "Read the official docs, build a small focused tool (like my Go CLIs or MiniGit), and then apply it in a larger project.",
     category: "Learning",
     followUps: ["learn_currently", "proj_microservices", "career_5years"],
   },
@@ -242,7 +241,7 @@ const QA_MAP: Record<string, QA> = {
     id: "work_team",
     question: "Do you enjoy teamwork?",
     answer:
-      "Absolutely! I enjoy **collaborating with teammates**, discussing ideas, reviewing code, and solving challenging problems together. Great software is always a team effort.",
+      "Yes. Clear PRs, direct code reviews, and pairing on tricky backend/frontend integration bugs make shipping much faster.",
     category: "Working Style",
     followUps: ["work_debug", "work_clean_code", "career_role"],
   },
@@ -250,7 +249,7 @@ const QA_MAP: Record<string, QA> = {
     id: "work_debug",
     question: "How do you debug hard problems?",
     answer:
-      "My debugging process:\n\n1️⃣ **Reproduce** the issue reliably\n2️⃣ **Isolate** the root cause\n3️⃣ **Inspect logs** and system state\n4️⃣ **Test assumptions** systematically\n5️⃣ **Verify the fix** before deployment",
+      "Reproduce it deterministically first, narrow down the failing boundary (DB query, queue payload, or API contract), check logs/state, and verify the fix with a regression case.",
     category: "Working Style",
     followUps: ["work_clean_code", "cp_how_helped", "work_team"],
   },
@@ -258,7 +257,7 @@ const QA_MAP: Record<string, QA> = {
     id: "work_clean_code",
     question: "How do you write maintainable code?",
     answer:
-      "I keep code **modular**, follow consistent **naming conventions**, separate concerns, write reusable components, and always **prioritize readability** over cleverness. Code is read far more often than written.",
+      "Keep modules small and focused, avoid premature abstraction, use clear naming, and separate I/O boundaries from core business logic.",
     category: "Working Style",
     followUps: ["work_debug", "api_rest", "career_hire"],
   },
@@ -268,7 +267,7 @@ const QA_MAP: Record<string, QA> = {
     id: "career_role",
     question: "What role are you looking for?",
     answer:
-      "I'm looking for a **Full Stack or Backend Software Engineer** role where I can:\n\n📈 Work on **scalable products**\n🎓 Learn from experienced engineers\n🌟 Contribute to **meaningful software**\n\nI thrive in environments that value engineering excellence.",
+      "A **Backend or Full Stack Software Engineer** role working on production APIs, distributed systems, or SaaS products.",
     category: "Career",
     followUps: ["career_hire", "career_5years", "about_yourself"],
   },
@@ -276,7 +275,7 @@ const QA_MAP: Record<string, QA> = {
     id: "career_hire",
     question: "Why should I hire you?",
     answer:
-      "I bring:\n\n🔧 **Strong backend engineering** with full-stack capability\n🏭 Production **SaaS development** experience\n🧠 **Competitive programming** problem-solving mindset\n📚 A genuine passion for **continuously learning**\n\nI don't just write code — I engineer solutions.",
+      "I've already shipped real production backend systems (queues, payments, third-party integrations) at AffPilot, have a strong algorithmic foundation from 2× ICPC Regionals, and ramp up quickly on new stacks.",
     category: "Career",
     followUps: ["career_strength", "exp_affpilot", "career_5years"],
   },
@@ -284,7 +283,7 @@ const QA_MAP: Record<string, QA> = {
     id: "career_5years",
     question: "Where do you see yourself in 5 years?",
     answer:
-      "I aim to become a **Senior Backend Engineer or Software Architect** 🎯, designing scalable systems, mentoring developers, and contributing to impactful products that solve real problems at scale.",
+      "Leading backend architecture on high-throughput systems as a **Senior Engineer**, mentoring junior devs, and owning reliability end-to-end.",
     category: "Career",
     followUps: ["learn_currently", "career_role", "career_strength"],
   },
@@ -292,7 +291,7 @@ const QA_MAP: Record<string, QA> = {
     id: "career_strength",
     question: "What's your biggest strength?",
     answer:
-      "**Learning quickly and solving complex problems** 🧠. I genuinely enjoy understanding how systems work and continuously improving both my technical and software design skills. Curiosity is my superpower.",
+      "Breaking down unfamiliar systems quickly and sticking with hard bugs until the root cause is clear.",
     category: "Career",
     followUps: ["cp_achievements", "career_hire", "work_debug"],
   },
@@ -302,7 +301,7 @@ const QA_MAP: Record<string, QA> = {
     id: "personal_lang",
     question: "Favorite programming language?",
     answer:
-      "**Python** 🐍. It's expressive, productive, and has an excellent ecosystem for backend development. The readability makes it a joy to work with, and the ecosystem is unmatched.",
+      "**Python** for shipping backend products quickly, and **Go** when I want small, fast binaries and clean concurrency.",
     category: "Personal",
     followUps: ["backend_django", "about_stack", "personal_back_vs_front"],
   },
@@ -310,7 +309,7 @@ const QA_MAP: Record<string, QA> = {
     id: "personal_back_vs_front",
     question: "Backend or Frontend?",
     answer:
-      "**Backend** ❤️. I love designing systems, APIs, databases, and solving architectural challenges. But I'm comfortable building modern React frontends too — being full-stack gives me the full picture.",
+      "**Backend** first. I enjoy APIs, databases, and queues most, though I'm comfortable building React/Next.js frontends too.",
     category: "Personal",
     followUps: ["backend_django", "about_stack", "career_role"],
   },
@@ -462,7 +461,7 @@ const Chatbot = () => {
     {
       id: "welcome",
       role: "bot",
-      text: "Hey! 👋 I'm **TahBot** — Tahsin's assistant.\n\nPick a topic below to learn about his skills, experience, or projects!",
+      text: "Hi, I'm **TahBot**. Pick a topic below to ask about Tahsin's experience, stack, or projects.",
     },
   ]);
   const [isTyping, setIsTyping] = useState(false);
@@ -674,9 +673,9 @@ const Chatbot = () => {
           </div>
           <div className="flex-1 min-w-0">
             <p className="font-display text-sm font-semibold text-foreground leading-tight">TahBot</p>
-            <p className="font-body text-[11px] text-muted-foreground leading-tight flex items-center gap-1">
-              <Sparkles className="w-3 h-3 text-primary/80" />
-              Tahsin's assistant · Always online
+            <p className="font-body text-[11px] text-muted-foreground leading-tight flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block" />
+              Q&amp;A Assistant
             </p>
           </div>
           <div className="flex items-center gap-1">

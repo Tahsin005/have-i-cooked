@@ -73,49 +73,36 @@ const Blogs = () => {
     const ctx = gsap.context(() => {
       if (gridRef.current) {
         const cards = gridRef.current.querySelectorAll('.blog-card');
-        cards.forEach((card, i) => {
-          // Alternating left/right offset
-          const xOffset = i % 2 === 0 ? -40 : 40;
-
-          gsap.fromTo(
-            card,
-            {
-              y: 60,
-              x: xOffset,
-              opacity: 0,
-              scale: 0.95,
-            },
-            {
-              y: 0,
-              x: 0,
-              opacity: 1,
-              scale: 1,
-              duration: 0.8,
-              delay: i * 0.12,
-              ease: 'power3.out',
-              scrollTrigger: {
-                trigger: card,
-                start: 'top 88%',
-                toggleActions: 'play none none none',
-              },
-            }
-          );
-        });
-      }
-
-      // CTA button
-      if (ctaRef.current) {
         gsap.fromTo(
-          ctaRef.current,
-          { y: 30, opacity: 0 },
+          cards,
+          { y: 14, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.7,
+            duration: 0.4,
+            stagger: 0.06,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: gridRef.current,
+              start: 'top 88%',
+              toggleActions: 'play none none none',
+            },
+          }
+        );
+      }
+
+      if (ctaRef.current) {
+        gsap.fromTo(
+          ctaRef.current,
+          { y: 12, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.4,
             ease: 'power2.out',
             scrollTrigger: {
               trigger: ctaRef.current,
-              start: 'top 90%',
+              start: 'top 92%',
               toggleActions: 'play none none none',
             },
           }
@@ -132,7 +119,7 @@ const Blogs = () => {
         <SectionHeader
           title="Blogs &"
           titleHighlight="Articles"
-          subtitle="Thoughts and insights on software development."
+          subtitle="Notes and deep dives from my blog on backend engineering and systems."
         />
 
         {loading && (

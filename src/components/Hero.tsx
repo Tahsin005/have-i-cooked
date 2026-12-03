@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, MapPin, ArrowRight, Code, Sparkles, Cpu } from 'lucide-react';
+import { Github, Linkedin, Mail, MapPin, ArrowRight, Code, Terminal, Cpu } from 'lucide-react';
 import tahsinPhoto from '@/assets/lanyard/lanyard-card.png';
 import tahsinPhoto2 from '@/assets/hero-image.png';
 import tahsinLogo from '@/assets/tahsin-logo-white-bg.png';
@@ -14,9 +14,13 @@ gsap.registerPlugin(ScrollTrigger);
 
 const TypedSubtitle = () => {
     const [typedText, setTypedText] = useState("");
-    const fullText = "Full Stack Engineer & Creative Developer";
+    const fullText = "Backend-Focused Full Stack Engineer";
 
     useEffect(() => {
+        if (prefersReducedMotion()) {
+            setTypedText(fullText);
+            return;
+        }
         let i = 0;
         const typingInterval = setInterval(() => {
             if (i < fullText.length) {
@@ -25,7 +29,7 @@ const TypedSubtitle = () => {
             } else {
                 clearInterval(typingInterval);
             }
-        }, 45);
+        }, 35);
         return () => clearInterval(typingInterval);
     }, []);
 
@@ -85,17 +89,16 @@ const Hero = () => {
         };
     }, []);
 
-    // GSAP entrance animation
+    // GSAP entrance animation (restrained fade-up, no scroll parallax drift)
     useEffect(() => {
         if (prefersReducedMotion()) return;
 
         const ctx = gsap.context(() => {
             const tl = gsap.timeline({
-                defaults: { ease: 'power3.out' },
-                delay: 0.1,
+                defaults: { ease: 'power2.out' },
+                delay: 0.05,
             });
 
-            // Name split-text fly-in (hardware accelerated translateY + opacity)
             if (nameRef.current) {
                 const firstNameSpan = nameRef.current.querySelector('.hero-firstname');
                 const lastNameSpan = nameRef.current.querySelector('.hero-lastname');
@@ -103,157 +106,95 @@ const Hero = () => {
                 if (firstNameSpan) {
                     tl.fromTo(
                         firstNameSpan,
-                        { y: 45, opacity: 0 },
-                        { y: 0, opacity: 1, duration: 0.75, ease: 'power3.out' },
+                        { y: 18, opacity: 0 },
+                        { y: 0, opacity: 1, duration: 0.45 },
                         0
                     );
                 }
                 if (lastNameSpan) {
                     tl.fromTo(
                         lastNameSpan,
-                        { y: 45, opacity: 0 },
-                        { y: 0, opacity: 1, duration: 0.75, ease: 'power3.out' },
-                        0.1
+                        { y: 18, opacity: 0 },
+                        { y: 0, opacity: 1, duration: 0.45 },
+                        0.06
                     );
                 }
             }
 
-            // Subtitle
             if (subtitleRef.current) {
                 tl.fromTo(
                     subtitleRef.current,
-                    { y: 20, opacity: 0 },
-                    { y: 0, opacity: 1, duration: 0.6 },
-                    0.35
+                    { y: 12, opacity: 0 },
+                    { y: 0, opacity: 1, duration: 0.4 },
+                    0.12
                 );
             }
 
-            // CTA buttons
             if (ctaRef.current) {
                 const buttons = ctaRef.current.querySelectorAll('a');
                 tl.fromTo(
                     buttons,
-                    { y: 15, opacity: 0, scale: 0.95 },
-                    { y: 0, opacity: 1, scale: 1, duration: 0.5, stagger: 0.08, ease: 'back.out(1.7)' },
-                    0.5
+                    { y: 10, opacity: 0 },
+                    { y: 0, opacity: 1, duration: 0.35, stagger: 0.06 },
+                    0.18
                 );
             }
 
-            // Social links
             if (socialsRef.current) {
                 const links = socialsRef.current.querySelectorAll('a');
                 tl.fromTo(
                     links,
-                    { x: -20, opacity: 0 },
-                    { x: 0, opacity: 1, duration: 0.45, stagger: 0.06 },
-                    0.65
+                    { y: 8, opacity: 0 },
+                    { y: 0, opacity: 1, duration: 0.35, stagger: 0.04 },
+                    0.24
                 );
             }
 
-            // Status bar slide up
             if (statusRef.current) {
                 tl.fromTo(
                     statusRef.current,
-                    { y: 20, opacity: 0 },
-                    { y: 0, opacity: 1, duration: 0.6 },
-                    0.7
+                    { y: 10, opacity: 0 },
+                    { y: 0, opacity: 1, duration: 0.35 },
+                    0.28
                 );
             }
 
-            // Photo card - smooth fade-up & subtle scale
             const cardsToAnimate = [photoCardRef.current, mobileCardRef.current].filter(Boolean);
             if (cardsToAnimate.length > 0) {
                 tl.fromTo(
                     cardsToAnimate,
-                    { y: 40, opacity: 0, scale: 0.96 },
-                    { y: 0, opacity: 1, scale: 1, duration: 0.7, ease: 'power3.out' },
-                    0.2
+                    { y: 16, opacity: 0 },
+                    { y: 0, opacity: 1, duration: 0.45 },
+                    0.1
                 );
             }
 
-            // Floating badges fly in from off-screen (for mobile card)
-            const badges = [badge1Ref.current, badge2Ref.current, badge3Ref.current];
-            const badgeFromPositions = [
-                { x: 40, y: -30, rotation: 10 },
-                { x: -50, y: 15, rotation: -8 },
-                { x: 35, y: 35, rotation: 12 },
-            ];
+            const badges = [badge1Ref.current, badge2Ref.current, badge3Ref.current].filter(Boolean);
+            if (badges.length > 0) {
+                tl.fromTo(
+                    badges,
+                    { y: 10, opacity: 0 },
+                    { y: 0, opacity: 1, duration: 0.35, stagger: 0.06 },
+                    0.25
+                );
+            }
 
-            badges.forEach((badge, i) => {
-                if (badge) {
-                    tl.fromTo(
-                        badge,
-                        {
-                            x: badgeFromPositions[i].x,
-                            y: badgeFromPositions[i].y,
-                            opacity: 0,
-                            scale: 0,
-                            rotation: badgeFromPositions[i].rotation,
-                        },
-                        {
-                            x: 0,
-                            y: 0,
-                            opacity: 1,
-                            scale: 1,
-                            rotation: 0,
-                            duration: 0.55,
-                            ease: 'back.out(1.7)',
-                        },
-                        0.6 + i * 0.1
-                    );
-                }
-            });
-
-            // Tagline
             if (taglineRef.current) {
                 tl.fromTo(
                     taglineRef.current,
-                    { y: 12, opacity: 0, scale: 0.9 },
-                    { y: 0, opacity: 1, scale: 1, duration: 0.4, ease: 'power3.out' },
-                    0.6
+                    { y: 8, opacity: 0 },
+                    { y: 0, opacity: 1, duration: 0.35 },
+                    0.28
                 );
             }
 
-            // Description card
             if (descCardRef.current) {
                 tl.fromTo(
                     descCardRef.current,
-                    { y: 30, opacity: 0 },
-                    { y: 0, opacity: 1, duration: 0.6 },
-                    0.45
+                    { y: 14, opacity: 0 },
+                    { y: 0, opacity: 1, duration: 0.4 },
+                    0.22
                 );
-            }
-
-            // Parallax on scroll - hero content drifts up at different rates
-            if (sectionRef.current) {
-                const leftCard = sectionRef.current.querySelector('.hero-left-card');
-                const rightCol = sectionRef.current.querySelector('.hero-right-col');
-
-                if (leftCard) {
-                    gsap.to(leftCard, {
-                        yPercent: -8,
-                        ease: 'none',
-                        scrollTrigger: {
-                            trigger: sectionRef.current,
-                            start: 'top top',
-                            end: 'bottom top',
-                            scrub: 1,
-                        },
-                    });
-                }
-
-                if (rightCol) {
-                    gsap.to(rightCol, {
-                        yPercent: -15,
-                        ease: 'none',
-                        scrollTrigger: {
-                            trigger: sectionRef.current,
-                            start: 'top top',
-                            end: 'bottom top',
-                            scrub: 1,
-                        },
-                    });
-                }
             }
         });
 
@@ -267,19 +208,16 @@ const Hero = () => {
         >
             <div className="w-full max-w-6xl relative z-10">
                 <div className="grid grid-cols-1 min-[1250px]:grid-cols-[1.1fr_0.9fr] gap-8">
-                    <div className="hero-left-card glass-card glass-hover p-8 md:p-12 flex flex-col justify-between rounded-2xl relative overflow-hidden">
-                        <div className="absolute -left-10 top-20 w-32 h-[1px] bg-primary/40 rotate-45"></div>
-                        <div className="absolute -left-10 top-24 w-24 h-[1px] bg-accent-3/40 rotate-45"></div>
-
+                    <div className="hero-left-card glass-card p-8 md:p-12 flex flex-col justify-between rounded-2xl relative overflow-hidden">
                         <div>
                             <h1
                                 ref={nameRef}
-                                className="font-display text-[clamp(60px,10vw,120px)] font-bold tracking-tighter leading-[0.9] mb-4"
+                                className="font-display text-[clamp(56px,9vw,112px)] font-bold tracking-tighter leading-[0.9] mb-4"
                             >
-                                <span className="hero-firstname block -mb-2 md:-mb-4 text-foreground/95 will-change-transform" style={motionInitialStyle()}>
+                                <span className="hero-firstname block -mb-2 md:-mb-4 text-foreground will-change-transform" style={motionInitialStyle()}>
                                     Tahsin
                                 </span>
-                                <span className="hero-lastname block bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/50 will-change-transform" style={motionInitialStyle()}>
+                                <span className="hero-lastname block text-foreground/65 will-change-transform" style={motionInitialStyle()}>
                                     Ferdous
                                 </span>
                             </h1>
@@ -359,8 +297,8 @@ const Hero = () => {
                                         <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
                                     </div>
                                     <div className="flex flex-col">
-                                        <span className="eyebrow-label text-emerald-400/80">Availability</span>
-                                        <span className="font-body text-sm font-medium text-emerald-400">Available for innovative projects</span>
+                                        <span className="eyebrow-label text-emerald-400/80">Status</span>
+                                        <span className="font-body text-sm font-medium text-emerald-400">Open to Backend &amp; Full Stack roles</span>
                                     </div>
                                 </div>
                             </div>
@@ -384,9 +322,9 @@ const Hero = () => {
                                 </div>
 
                                 <div ref={badge2Ref} className="absolute top-1/2 -left-4 md:-left-12 -translate-y-1/2 z-20" style={motionInitialStyle()}>
-                                    <div className="glass-card px-4 py-2 rounded-full flex items-center gap-2 text-[12px] font-display font-medium tracking-wide border-white/10 shadow-xl scale-90 md:scale-100 text-foreground/90 animate-float delay-500">
-                                        <Sparkles size={14} className="text-foreground/70" />
-                                        Problem Solver
+                                    <div className="glass-card px-4 py-2 rounded-full flex items-center gap-2 text-[12px] font-display font-medium tracking-wide border-white/10 shadow-xl scale-90 md:scale-100 text-foreground/90">
+                                        <Terminal size={14} className="text-foreground/70" />
+                                        Distributed Systems
                                     </div>
                                 </div>
 
@@ -448,20 +386,20 @@ const Hero = () => {
 
                         <div
                             ref={descCardRef}
-                            className="glass-card glass-hover p-6 md:p-8 flex flex-col justify-between rounded-2xl"
+                            className="glass-card p-6 md:p-8 flex flex-col justify-between rounded-2xl"
                             style={motionInitialStyle()}
                         >
                             <p className="font-body text-[15px] font-normal leading-[1.7] text-muted-foreground mb-6">
-                                Building scalable backend systems and crafting beautiful, accessible user experiences. Focused on{' '}
-                                <span className="text-foreground font-semibold">Performance</span>,{' '}
-                                <span className="text-foreground font-semibold">Clean Code</span>, and{' '}
-                                <span className="text-foreground font-semibold">Innovation</span>.
+                                Designing APIs, async job pipelines, and SaaS backends with{' '}
+                                <span className="text-foreground font-semibold">Python/Django</span>,{' '}
+                                <span className="text-foreground font-semibold">Go</span>, and{' '}
+                                <span className="text-foreground font-semibold">React/Next.js</span>. Previously shipped production billing and workflow automation at AffPilot; 2× ICPC Dhaka Regionalist.
                             </p>
                             <a
                                 href="#about"
                                 className="inline-flex items-center gap-2 text-primary hover:gap-3 transition-all group"
                             >
-                                <span className="font-display text-sm font-medium">Read more about me</span>
+                                <span className="font-display text-sm font-medium">Experience &amp; background</span>
                                 <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
                             </a>
                         </div>

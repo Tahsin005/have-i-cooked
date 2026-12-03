@@ -20,7 +20,6 @@ import SectionHeader from "./SectionHeader";
 import {
   Dialog,
   DialogContent,
-  DialogHeader,
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
@@ -49,10 +48,11 @@ const Achievements = () => {
   const gridRef = useRef<HTMLDivElement>(null);
   const [selectedCert, setSelectedCert] = useState<AchievementItem | null>(null);
 
-  const achievements: AchievementItem[] = [
+  const featuredCredentials: AchievementItem[] = [
     {
-      title: "ICPC Dhaka Regional-25 Finalist",
-      icon: <Trophy size={24} className="text-yellow-400" />,
+      title: "ICPC Dhaka Regional 2025 Finalist",
+      subtitle: "Onsite Contestant • Asia Dhaka",
+      icon: <Trophy size={22} className="text-yellow-400" />,
       certificate: {
         url: encodeURI("/2026-ICPC Asia Dhaka RC-MEDAL.pdf"),
         fileName: "ICPC_Dhaka_Regional_2025_Certificate.pdf",
@@ -62,8 +62,9 @@ const Achievements = () => {
       },
     },
     {
-      title: "ICPC Dhaka Regional-24 Finalist",
-      icon: <Medal size={24} className="text-yellow-400" />,
+      title: "ICPC Dhaka Regional 2024 Finalist",
+      subtitle: "Honorable Mention • Asia Dhaka",
+      icon: <Medal size={22} className="text-yellow-400" />,
       certificate: {
         url: encodeURI("/2025-ICPC Asia Dhaka 2024-HONORABLE.pdf"),
         fileName: "ICPC_Dhaka_Regional_2024_Certificate.pdf",
@@ -75,7 +76,7 @@ const Achievements = () => {
     {
       title: "Racdox Hackathon Runner-up",
       subtitle: "Top 10 Finalist • 300+ Candidates",
-      icon: <Award size={24} className="text-primary" />,
+      icon: <Award size={22} className="text-primary" />,
       certificate: {
         url: racdoxCertificate,
         fileName: "RACDOX_Hackathon_Certificate.png",
@@ -86,21 +87,32 @@ const Achievements = () => {
         postLabel: "Official Post",
       },
     },
+  ];
+
+  const competitiveStats = [
     {
-      title: "2500+ problem solved",
-      icon: <Target size={24} className="text-primary" />,
+      metric: "2,500+",
+      label: "Problems Solved",
+      detail: "Across Codeforces, CodeChef & OJ platforms",
+      icon: <Target size={18} className="text-primary" />,
     },
     {
-      title: "Problem Setter for Intra-University Programming Contest",
-      icon: <Code size={24} className="text-accent-2" />,
+      metric: "Pupil",
+      label: "Codeforces",
+      detail: "Competitive algorithm & DS contests",
+      icon: <Star size={18} className="text-blue-400" />,
     },
     {
-      title: "Pupil rank at Codeforces",
-      icon: <Star size={24} className="text-blue-400" />,
+      metric: "3-Star",
+      label: "CodeChef",
+      detail: "Rated division problem solver",
+      icon: <Zap size={18} className="text-orange-400" />,
     },
     {
-      title: "3 Star at Codechef",
-      icon: <Zap size={24} className="text-orange-500" />,
+      metric: "Problem Setter",
+      label: "Intra-University IUPC",
+      detail: "Authored contest problems & test cases",
+      icon: <Code size={18} className="text-accent-2" />,
     },
   ];
 
@@ -110,53 +122,23 @@ const Achievements = () => {
     const ctx = gsap.context(() => {
       if (!gridRef.current) return;
 
-      const cards = gridRef.current.querySelectorAll(".achievement-card");
-
-      // Cards burst in with elastic scale in a wave
-      cards.forEach((card, i) => {
-        gsap.fromTo(
-          card,
-          {
-            scale: 0,
-            opacity: 0,
-            y: 40,
+      const items = gridRef.current.querySelectorAll(".achievement-item");
+      gsap.fromTo(
+        items,
+        { y: 14, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.4,
+          stagger: 0.05,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: gridRef.current,
+            start: "top 88%",
+            toggleActions: "play none none none",
           },
-          {
-            scale: 1,
-            opacity: 1,
-            y: 0,
-            duration: 0.7,
-            delay: i * 0.08,
-            ease: "elastic.out(1, 0.6)",
-            scrollTrigger: {
-              trigger: gridRef.current,
-              start: "top 85%",
-              toggleActions: "play none none none",
-            },
-          }
-        );
-      });
-
-      // Icons bounce after cards appear
-      const icons = gridRef.current.querySelectorAll(".achievement-icon");
-      icons.forEach((icon, i) => {
-        gsap.fromTo(
-          icon,
-          { scale: 0, rotation: -180 },
-          {
-            scale: 1,
-            rotation: 0,
-            duration: 0.6,
-            delay: 0.3 + i * 0.08,
-            ease: "back.out(3)",
-            scrollTrigger: {
-              trigger: gridRef.current,
-              start: "top 85%",
-              toggleActions: "play none none none",
-            },
-          }
-        );
-      });
+        }
+      );
     });
 
     return () => ctx.revert();
@@ -168,67 +150,62 @@ const Achievements = () => {
         <SectionHeader
           title="Key"
           titleHighlight="Achievements"
-          subtitle="Milestones and competitive accomplishments in programming & hackathons."
+          subtitle="Verified contest credentials and competitive programming milestones."
         />
 
-        <div
-          ref={gridRef}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-        >
-          {achievements.map((achievement, index) => (
-            <div
-              key={index}
-              className={`achievement-card h-full ${
-                index === 6 ? "md:col-span-2 lg:col-span-1 lg:col-start-2 max-w-md mx-auto w-full" : ""
-              }`}
-              style={motionInitialStyle()}
-            >
-              <TiltCard className="h-full">
-                <div
-                  onClick={() => {
-                    if (achievement.certificate) {
-                      setSelectedCert(achievement);
-                    }
-                  }}
-                  className={`glass-card glass-hover p-6 rounded-2xl flex flex-col items-center justify-center text-center group h-full transition-all duration-500 min-h-[170px] relative overflow-hidden ${
-                    achievement.certificate ? "cursor-pointer" : ""
-                  }`}
-                >
-                  <div
-                    className="card-icon-box mb-4 z-10"
-                    style={{ transform: "translateZ(20px)" }}
-                  >
-                    {achievement.icon}
+        <div ref={gridRef} className="space-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {featuredCredentials.map((achievement) => (
+              <button
+                key={achievement.title}
+                type="button"
+                onClick={() => achievement.certificate && setSelectedCert(achievement)}
+                className="achievement-item glass-card glass-hover p-6 rounded-2xl flex flex-col justify-between text-left group cursor-pointer"
+                style={motionInitialStyle()}
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-3 mb-5">
+                    <div className="card-icon-box">
+                      {achievement.icon}
+                    </div>
+                    <span className="font-mono text-[11px] text-primary bg-primary/10 border border-primary/20 px-2.5 py-1 rounded-full inline-flex items-center gap-1.5 group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                      <Eye size={12} />
+                      Certificate
+                    </span>
                   </div>
-                  <span
-                    className="font-display text-base font-semibold tracking-tight text-foreground/90 group-hover:text-foreground transition-colors z-10"
-                    style={{ transform: "translateZ(30px)" }}
-                  >
+                  <h3 className="card-title text-foreground group-hover:text-primary transition-colors mb-1.5">
                     {achievement.title}
-                  </span>
-
+                  </h3>
                   {achievement.subtitle && (
-                    <span
-                      className="font-body text-xs text-muted-foreground mt-1.5 z-10"
-                      style={{ transform: "translateZ(25px)" }}
-                    >
+                    <p className="font-body text-sm text-muted-foreground">
                       {achievement.subtitle}
-                    </span>
-                  )}
-
-                  {achievement.certificate && (
-                    <span
-                      className="mt-4 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/5 group-hover:bg-primary/20 text-foreground/80 group-hover:text-primary text-[12px] font-display font-medium border border-white/10 group-hover:border-primary/40 transition-all duration-300 z-10 shadow-sm"
-                      style={{ transform: "translateZ(25px)" }}
-                    >
-                      <Eye size={13} className="text-primary group-hover:scale-110 transition-transform" />
-                      <span>View Certificate</span>
-                    </span>
+                    </p>
                   )}
                 </div>
-              </TiltCard>
-            </div>
-          ))}
+              </button>
+            ))}
+          </div>
+
+          <div className="achievement-item glass-card rounded-2xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08]" style={motionInitialStyle()}>
+            {competitiveStats.map((stat) => (
+              <div key={stat.label} className="p-6 flex items-start gap-3.5">
+                <div className="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center shrink-0 mt-0.5">
+                  {stat.icon}
+                </div>
+                <div>
+                  <div className="font-display text-xl font-bold text-foreground leading-tight">
+                    {stat.metric}
+                  </div>
+                  <div className="font-display text-xs font-semibold text-foreground/85 mt-0.5">
+                    {stat.label}
+                  </div>
+                  <p className="font-body text-xs text-muted-foreground mt-1">
+                    {stat.detail}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 

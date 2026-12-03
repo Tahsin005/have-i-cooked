@@ -1,5 +1,4 @@
-import { Briefcase, GraduationCap, Code, Gamepad2, Music, FileText, ArrowUpRight, Activity as ActivityIcon, Cuboid as Cube } from 'lucide-react';
-import { TiltCard } from "./TiltCard";
+import { Briefcase, FileText, ArrowUpRight, Activity as ActivityIcon, Cuboid as Cube, Music } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -8,9 +7,32 @@ import SectionHeader from './SectionHeader';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const EXPERIENCE = [
+  {
+    company: "AffPilot",
+    role: "Jr. Software Engineer",
+    period: "Apr 2025 — Feb 2026",
+    highlights: [
+      "Built RabbitMQ-backed async workflow automation and background processing for SaaS pipelines serving 1,000+ active users.",
+      "Architected a centralized multi-product payment system integrating Stripe and SSLCOMMERZ with idempotent webhook handling.",
+      "Implemented third-party CMS publishing integrations (Shopify, WordPress, Blogger), rate limiting, reCAPTCHA, and Dockerized deployments.",
+    ],
+    tech: ["Python", "Django", "Go", "React", "PostgreSQL", "Docker", "Redis", "RabbitMQ"],
+  },
+  {
+    company: "Lexaeon",
+    role: "Python Developer Intern",
+    period: "Oct 2024 — Nov 2024",
+    highlights: [
+      "Developed RESTful endpoints and database schemas using Django, Django REST Framework, and PostgreSQL.",
+      "Collaborated on backend validation, serialization, and API documentation for internal product modules.",
+    ],
+    tech: ["Python", "Django", "DRF", "PostgreSQL"],
+  },
+];
+
 const About = () => {
   const gridRef = useRef<HTMLDivElement>(null);
-  const resumeRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (prefersReducedMotion()) return;
@@ -19,34 +41,16 @@ const About = () => {
       if (!gridRef.current) return;
 
       const cards = gridRef.current.querySelectorAll('.about-card');
-
-      // Cards fly in from different directions with stagger
-      const directions = [
-        { x: -60, y: 40, rotation: -3 },   // bio card (from left)
-        { x: 0, y: 60, rotation: 2 },       // work 1 (from below)
-        { x: 60, y: 40, rotation: 3 },      // work 2 (from right)
-        { x: -40, y: 60, rotation: -2 },    // interests (from left-below)
-        { x: 0, y: 80, rotation: 0 },       // resume (from below)
-      ];
-
       cards.forEach((card, i) => {
-        const dir = directions[i] || { x: 0, y: 60, rotation: 0 };
-
         gsap.fromTo(
           card,
+          { y: 14, opacity: 0 },
           {
-            x: dir.x,
-            y: dir.y,
-            opacity: 0,
-            rotation: dir.rotation,
-          },
-          {
-            x: 0,
             y: 0,
             opacity: 1,
-            rotation: 0,
-            duration: 0.9,
-            ease: 'power3.out',
+            duration: 0.45,
+            delay: i * 0.06,
+            ease: 'power2.out',
             scrollTrigger: {
               trigger: card,
               start: 'top 88%',
@@ -54,48 +58,7 @@ const About = () => {
             },
           }
         );
-
-        // Tech tags pop in one by one
-        const tags = card.querySelectorAll('.tech-tag');
-        if (tags.length > 0) {
-          gsap.fromTo(
-            tags,
-            { scale: 0, opacity: 0 },
-            {
-              scale: 1,
-              opacity: 1,
-              duration: 0.4,
-              stagger: 0.05,
-              ease: 'back.out(2)',
-              scrollTrigger: {
-                trigger: card,
-                start: 'top 80%',
-                toggleActions: 'play none none none',
-              },
-            }
-          );
-        }
       });
-
-      // Resume card special glow pulse
-      if (resumeRef.current) {
-        gsap.fromTo(
-          resumeRef.current.querySelector('.resume-glow'),
-          { opacity: 0 },
-          {
-            opacity: 1,
-            duration: 1.5,
-            repeat: 2,
-            yoyo: true,
-            ease: 'power1.inOut',
-            scrollTrigger: {
-              trigger: resumeRef.current,
-              start: 'top 85%',
-              toggleActions: 'play none none none',
-            },
-          }
-        );
-      }
     });
 
     return () => ctx.revert();
@@ -105,133 +68,103 @@ const About = () => {
     <section className="section-shell relative overflow-hidden" id="about">
       <div className="max-w-6xl mx-auto relative z-10">
         <SectionHeader
-          title="About"
-          titleHighlight="Me"
-          subtitle="Passionate about building innovative solutions and solving complex problems."
+          title="Background &"
+          titleHighlight="Experience"
+          subtitle="Production backend engineering, SaaS integrations, and what I work on outside the terminal."
         />
 
-        <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div className="about-card col-span-1 md:col-span-2" style={motionInitialStyle()}>
-            <TiltCard className="h-full">
-              <div className="glass-card glass-shimmer glass-hover p-8 relative group rounded-2xl h-full overflow-hidden">
-                <div className="mb-6 flex items-center gap-4">
-                  <div className="card-icon-box">
-                    <Briefcase size={22} strokeWidth={1.8} />
-                  </div>
-                  <h3 className="card-title text-foreground/95">Who is MD. Tahsin Ferdous?</h3>
-                </div>
-                <div className="font-body text-[15px] font-normal leading-[1.8] text-muted-foreground space-y-4">
-                  <p>
-                    I am a <span className="text-foreground font-semibold">Full Stack Engineer</span> focused on building clean, accessible, and maintainable web applications.
-                    I thrive on problem-solving and am constantly learning new things to improve my craft.
-                  </p>
-                  <p>
-                    My journey involves working with modern tech stacks, from building robust backends with <span className="text-foreground/90 font-medium">JavaScript, Golang & Python</span> to creating dynamic frontends with <span className="text-foreground/90 font-medium">React, Next.js & Tailwind CSS</span>.
-                  </p>
-                </div>
-              </div>
-            </TiltCard>
-          </div>
+        <div ref={gridRef} className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-8 items-start">
 
-          <div className="about-card" style={motionInitialStyle()}>
-            <TiltCard className="h-full">
-              <div className="glass-card glass-shimmer glass-hover p-8 relative group rounded-2xl h-full overflow-hidden">
-                <div className="mb-6">
-                  <div className="card-icon-box mb-4">
-                    <Code size={20} strokeWidth={1.8} />
-                  </div>
-                  <h3 className="card-title text-foreground/95">Affpilot</h3>
-                  <p className="font-mono text-xs text-muted-foreground mt-1">Apr 2025 — Feb 2026</p>
+          <div className="space-y-6">
+            <div className="about-card glass-card p-7 rounded-2xl" style={motionInitialStyle()}>
+              <div className="mb-5 flex items-center gap-3.5">
+                <div className="card-icon-box">
+                  <Briefcase size={20} strokeWidth={1.8} />
                 </div>
-                <p className="font-body text-sm text-muted-foreground mb-6">
-                  Jr. Software Engineer
+                <h3 className="card-title text-foreground/95">Who I am</h3>
+              </div>
+              <div className="font-body text-[15px] leading-[1.75] text-muted-foreground space-y-3.5">
+                <p>
+                  I&apos;m <span className="text-foreground font-semibold">MD. Tahsin Ferdous</span>, a software engineer based in Dhaka focused on backend architecture, reliable APIs, and distributed systems.
                 </p>
-                <div className="flex flex-wrap gap-2">
-                  {["Python", "Django", "Go", "React", "PostgreSQL", "Docker", "Redis"].map(tech => (
-                    <span key={tech} className="tech-tag">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </TiltCard>
-          </div>
-
-          <div className="about-card" style={motionInitialStyle()}>
-            <TiltCard className="h-full">
-              <div className="glass-card glass-shimmer glass-hover p-8 relative group rounded-2xl h-full overflow-hidden">
-                <div className="mb-6">
-                  <div className="card-icon-box mb-4">
-                    <GraduationCap size={20} strokeWidth={1.8} />
-                  </div>
-                  <h3 className="card-title text-foreground/95">Lexaeon</h3>
-                  <p className="font-mono text-xs text-muted-foreground mt-1">Oct 2024 — Nov 2024</p>
-                </div>
-                <p className="font-body text-sm text-muted-foreground mb-6">
-                  Python Developer Intern
+                <p>
+                  Most of my production work uses <span className="text-foreground/90 font-medium">Python (Django/DRF)</span>, <span className="text-foreground/90 font-medium">Go</span>, and <span className="text-foreground/90 font-medium">Node.js</span> alongside <span className="text-foreground/90 font-medium">PostgreSQL</span>, <span className="text-foreground/90 font-medium">Redis</span>, and <span className="text-foreground/90 font-medium">RabbitMQ</span>, paired with <span className="text-foreground/90 font-medium">React &amp; Next.js</span> on the frontend.
                 </p>
-                <div className="flex flex-wrap gap-2">
-                  {["Python", "Django", "DRF", "PostgreSQL"].map(tech => (
-                    <span key={tech} className="tech-tag">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
               </div>
-            </TiltCard>
-          </div>
 
-          <div className="about-card" style={motionInitialStyle()}>
-            <TiltCard className="h-full">
-              <div className="glass-card glass-shimmer glass-hover p-8 relative group rounded-2xl h-full overflow-hidden">
-                <div className="mb-6">
-                  <div className="card-icon-box mb-4">
-                    <Gamepad2 size={20} strokeWidth={1.8} />
-                  </div>
-                  <h3 className="card-title text-foreground/95">Interests</h3>
-                </div>
-                <ul className="space-y-4 font-body text-sm">
-                  <li className="flex items-center text-muted-foreground group-hover:text-foreground/90 transition-colors">
-                    <Cube className="mr-3 text-primary" size={17} />
+              <div className="mt-6 pt-5 border-t border-white/[0.08]">
+                <p className="eyebrow-label text-muted-foreground mb-3">Outside Code</p>
+                <div className="flex flex-wrap gap-3 font-body text-sm text-muted-foreground">
+                  <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.08]">
+                    <Cube className="text-primary" size={15} />
                     Speedcubing
-                  </li>
-                  <li className="flex items-center text-muted-foreground group-hover:text-foreground/90 transition-colors">
-                    <ActivityIcon className="mr-3 text-primary" size={17} />
+                  </span>
+                  <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.08]">
+                    <ActivityIcon className="text-primary" size={15} />
                     Football
-                  </li>
-                  <li className="flex items-center text-muted-foreground group-hover:text-foreground/90 transition-colors">
-                    <Music className="mr-3 text-primary" size={17} />
+                  </span>
+                  <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.08]">
+                    <Music className="text-primary" size={15} />
                     Beatboxing
-                  </li>
-                </ul>
+                  </span>
+                </div>
               </div>
-            </TiltCard>
-          </div>
+            </div>
 
-          <div ref={resumeRef} className="about-card col-span-1 md:col-span-2 lg:col-span-1" style={motionInitialStyle()}>
-            <TiltCard className="h-full">
-              <div className="glass-card glass-shimmer p-8 relative group flex flex-col justify-between rounded-2xl h-full overflow-hidden border-primary/30 bg-gradient-to-br from-primary/5 to-transparent hover:border-primary/50 hover:from-primary/10 hover:-translate-y-1.5 transition-all duration-500 ease-out shadow-[0_0_30px_hsl(var(--primary)/0.05)] hover:shadow-[0_16px_48px_rgba(0,0,0,0.55),0_0_40px_hsl(var(--primary)/0.15)]">
-                <div className="resume-glow absolute inset-0 bg-primary/5 opacity-0 transition-opacity duration-500 blur-xl"></div>
-                <div className="relative z-10 mb-6">
-                  <div className="card-icon-box mb-4">
-                    <FileText size={20} strokeWidth={1.8} />
-                  </div>
-                  <h3 className="card-title text-foreground/95 mb-3 group-hover:text-primary transition-colors duration-300">Resume</h3>
-                  <p className="font-body text-muted-foreground text-sm leading-relaxed">
-                    Check out my full resume for more details on my projects, achievements, and technical experience.
+            <div className="about-card glass-card p-6 rounded-2xl border-primary/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4" style={motionInitialStyle()}>
+              <div className="flex items-start gap-3.5">
+                <div className="card-icon-box">
+                  <FileText size={19} strokeWidth={1.8} />
+                </div>
+                <div>
+                  <h3 className="font-display text-base font-semibold text-foreground">Resume</h3>
+                  <p className="font-body text-xs text-muted-foreground mt-0.5">
+                    Full work history, projects, and education.
                   </p>
                 </div>
-                <a
-                  href="https://drive.google.com/file/d/1v5OKvPZwllgYbNnGKYQsa92aj30r-hnD/view?usp=sharing"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="relative z-10 btn-primary w-full"
-                >
-                  <span>View Resume</span>
-                  <ArrowUpRight size={17} />
-                </a>
               </div>
-            </TiltCard>
+              <a
+                href="https://drive.google.com/file/d/1v5OKvPZwllgYbNnGKYQsa92aj30r-hnD/view?usp=sharing"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary shrink-0 !px-5 !py-2 !text-xs"
+              >
+                <span>View PDF</span>
+                <ArrowUpRight size={15} />
+              </a>
+            </div>
+          </div>
+
+
+          <div className="about-card glass-card p-7 md:p-8 rounded-2xl" style={motionInitialStyle()}>
+            <p className="eyebrow-label text-muted-foreground mb-6">Work History</p>
+            <div className="relative space-y-8 before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-px before:bg-white/10">
+              {EXPERIENCE.map((job) => (
+                <div key={job.company} className="relative pl-7">
+                  <span className="absolute left-0 top-1.5 w-[15px] h-[15px] rounded-full bg-background border-2 border-primary" />
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+                    <h3 className="card-title text-foreground">{job.company}</h3>
+                    <span className="font-mono text-xs text-muted-foreground">{job.period}</span>
+                  </div>
+                  <p className="font-body text-sm font-medium text-accent-3 mb-3">{job.role}</p>
+                  <ul className="space-y-2 mb-4">
+                    {job.highlights.map((item, idx) => (
+                      <li key={idx} className="font-body text-sm text-muted-foreground leading-relaxed flex items-start gap-2.5">
+                        <span className="text-primary mt-1.5 w-1 h-1 rounded-full bg-primary shrink-0" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="flex flex-wrap gap-1.5">
+                    {job.tech.map((tech) => (
+                      <span key={tech} className="tech-tag !text-[11px] !px-2.5 !py-0.5">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>

@@ -2,7 +2,6 @@ import React, { useRef, useState, useEffect } from "react";
 import emailjs from "@emailjs/browser";
 import { toast } from "sonner";
 import { Mail, MapPin, Send, Loader2, Linkedin, Github, BookOpen } from "lucide-react";
-import { TiltCard } from "./TiltCard";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { prefersReducedMotion, motionInitialStyle } from "@/hooks/useGSAP";
@@ -58,41 +57,35 @@ const Contact = () => {
     if (prefersReducedMotion()) return;
 
     const ctx = gsap.context(() => {
-      // Left column cards slide from left
       if (leftColRef.current) {
         const leftCards = leftColRef.current.querySelectorAll('.contact-left-card');
-        leftCards.forEach((card, i) => {
-          gsap.fromTo(
-            card,
-            { x: -70, opacity: 0, rotation: -2 },
-            {
-              x: 0,
-              opacity: 1,
-              rotation: 0,
-              duration: 0.9,
-              delay: i * 0.15,
-              ease: 'power3.out',
-              scrollTrigger: {
-                trigger: card,
-                start: 'top 88%',
-                toggleActions: 'play none none none',
-              },
-            }
-          );
-        });
+        gsap.fromTo(
+          leftCards,
+          { y: 14, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.4,
+            stagger: 0.08,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: leftColRef.current,
+              start: 'top 88%',
+              toggleActions: 'play none none none',
+            },
+          }
+        );
       }
 
-      // Form slides from right
       if (formCardRef.current) {
         gsap.fromTo(
           formCardRef.current,
-          { x: 70, opacity: 0, rotation: 2 },
+          { y: 14, opacity: 0 },
           {
-            x: 0,
+            y: 0,
             opacity: 1,
-            rotation: 0,
-            duration: 1,
-            ease: 'power3.out',
+            duration: 0.45,
+            ease: 'power2.out',
             scrollTrigger: {
               trigger: formCardRef.current,
               start: 'top 88%',
@@ -100,49 +93,6 @@ const Contact = () => {
             },
           }
         );
-
-        // Form inputs reveal one by one with border drawing
-        const inputs = formCardRef.current.querySelectorAll('.form-field');
-        inputs.forEach((input, i) => {
-          gsap.fromTo(
-            input,
-            { y: 25, opacity: 0 },
-            {
-              y: 0,
-              opacity: 1,
-              duration: 0.6,
-              delay: 0.3 + i * 0.12,
-              ease: 'power2.out',
-              scrollTrigger: {
-                trigger: formCardRef.current,
-                start: 'top 85%',
-                toggleActions: 'play none none none',
-              },
-            }
-          );
-        });
-
-        // Submit button
-        const submitBtn = formCardRef.current.querySelector('.submit-btn');
-        if (submitBtn) {
-          gsap.fromTo(
-            submitBtn,
-            { y: 20, opacity: 0, scale: 0.95 },
-            {
-              y: 0,
-              opacity: 1,
-              scale: 1,
-              duration: 0.6,
-              delay: 0.7,
-              ease: 'back.out(1.7)',
-              scrollTrigger: {
-                trigger: formCardRef.current,
-                start: 'top 85%',
-                toggleActions: 'play none none none',
-              },
-            }
-          );
-        }
       }
     });
 
@@ -155,158 +105,138 @@ const Contact = () => {
         <SectionHeader
           title="Get In"
           titleHighlight="Touch"
-          subtitle="Have a question or want to work together? Drop me a message."
+          subtitle="Have a project, role, or technical question? Send a message."
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-          <div ref={leftColRef} className="space-y-8 h-full flex flex-col">
-            <div className="contact-left-card flex-1" style={motionInitialStyle()}>
-              <TiltCard className="h-full">
-                <div className="glass-card glass-hover p-8 rounded-2xl h-full border border-white/10 transition-all duration-500 overflow-hidden relative group">
-                  <div style={{ transform: 'translateZ(30px)' }}>
-                    <h3 className="card-title text-xl md:text-2xl mb-8">
-                      Contact Information
-                    </h3>
-                    <div className="space-y-8">
-                      <div className="flex items-start">
-                        <div className="card-icon-box mr-5">
-                          <Mail size={22} />
-                        </div>
-                        <div>
-                          <p className="eyebrow-label text-muted-foreground mb-1.5">Email</p>
-                          <a href="mailto:tahsin.ferdous3546@gmail.com" className="font-body text-sm md:text-base leading-relaxed text-foreground/90 hover:text-primary transition-colors font-medium">
-                            tahsin.ferdous3546@gmail.com
-                          </a>
-                        </div>
-                      </div>
-                      <div className="flex items-start">
-                        <div className="card-icon-box mr-5">
-                          <MapPin size={22} />
-                        </div>
-                        <div>
-                          <p className="eyebrow-label text-muted-foreground mb-1.5">Location</p>
-                          <p className="font-body text-sm md:text-base leading-relaxed text-foreground/90 font-medium transition-colors">Dhaka, Bangladesh (UTC+6)</p>
-                        </div>
-                      </div>
-                    </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+          <div ref={leftColRef} className="space-y-6 h-full flex flex-col">
+            <div className="contact-left-card flex-1 glass-card p-8 rounded-2xl border border-white/10" style={motionInitialStyle()}>
+              <h3 className="card-title text-xl md:text-2xl mb-7">
+                Contact Information
+              </h3>
+              <div className="space-y-7">
+                <div className="flex items-start">
+                  <div className="card-icon-box mr-4">
+                    <Mail size={20} />
+                  </div>
+                  <div>
+                    <p className="eyebrow-label text-muted-foreground mb-1">Email</p>
+                    <a href="mailto:tahsin.ferdous3546@gmail.com" className="font-body text-sm md:text-base leading-relaxed text-foreground/90 hover:text-primary transition-colors font-medium">
+                      tahsin.ferdous3546@gmail.com
+                    </a>
                   </div>
                 </div>
-              </TiltCard>
+                <div className="flex items-start">
+                  <div className="card-icon-box mr-4">
+                    <MapPin size={20} />
+                  </div>
+                  <div>
+                    <p className="eyebrow-label text-muted-foreground mb-1">Location</p>
+                    <p className="font-body text-sm md:text-base leading-relaxed text-foreground/90 font-medium">Dhaka, Bangladesh (UTC+6)</p>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <div className="contact-left-card flex-1" style={motionInitialStyle()}>
-              <TiltCard className="h-full">
-                <div className="glass-card glass-hover p-8 rounded-2xl h-full border border-white/10 transition-all duration-500 overflow-hidden relative group">
-                  <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  <div style={{ transform: 'translateZ(30px)' }}>
-                    <h3 className="card-title text-xl md:text-2xl mb-8">
-                      Social Links
-                    </h3>
-                    <div className="flex flex-wrap gap-3">
-                      <a
-                        href="https://github.com/tahsin005"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-secondary !px-5 !py-2.5"
-                      >
-                        <Github size={17} />
-                        <span>GitHub</span>
-                      </a>
-                      <a
-                        href="https://www.linkedin.com/in/md-tahsin-ferdous/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-secondary !px-5 !py-2.5"
-                      >
-                        <Linkedin size={17} />
-                        <span>LinkedIn</span>
-                      </a>
-                      <a
-                        href="https://purpleonion.vercel.app/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-secondary !px-5 !py-2.5"
-                      >
-                        <BookOpen size={17} />
-                        <span>Blog</span>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </TiltCard>
+            <div className="contact-left-card flex-1 glass-card p-8 rounded-2xl border border-white/10" style={motionInitialStyle()}>
+              <h3 className="card-title text-xl md:text-2xl mb-6">
+                Social Links
+              </h3>
+              <div className="flex flex-wrap gap-3">
+                <a
+                  href="https://github.com/tahsin005"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-secondary !px-5 !py-2.5"
+                >
+                  <Github size={17} />
+                  <span>GitHub</span>
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/md-tahsin-ferdous/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-secondary !px-5 !py-2.5"
+                >
+                  <Linkedin size={17} />
+                  <span>LinkedIn</span>
+                </a>
+                <a
+                  href="https://purpleonion.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-secondary !px-5 !py-2.5"
+                >
+                  <BookOpen size={17} />
+                  <span>Blog</span>
+                </a>
+              </div>
             </div>
           </div>
 
-          <div ref={formCardRef} className="h-full" style={motionInitialStyle()}>
-            <TiltCard className="h-full">
-              <div className="glass-card glass-hover rounded-2xl overflow-hidden flex flex-col h-full border border-white/10 transition-all duration-500 group relative">
-                <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-
-                <form ref={formRef} onSubmit={handleSubmit} className="p-8 space-y-6 flex-1 flex flex-col relative z-10" style={{ transform: 'translateZ(20px)' }}>
-                  <div className="space-y-6 flex-1">
-                    <div className="form-field" style={motionInitialStyle()}>
-                      <label htmlFor="name" className="text-foreground/85 block mb-2 font-body text-xs tracking-wide font-medium">
-                        Name
-                      </label>
-                      <input
-                        name="name"
-                        type="text"
-                        id="name"
-                        required
-                        value={form.name}
-                        onChange={handleChange}
-                        placeholder="Your name"
-                        className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 font-body text-sm text-foreground focus:outline-none focus:border-primary/60 focus:ring-2 focus:ring-primary/20 placeholder:text-muted-foreground/60 transition-all shadow-inner"
-                      />
-                    </div>
-                    <div className="form-field" style={motionInitialStyle()}>
-                      <label htmlFor="email" className="text-foreground/85 block mb-2 font-body text-xs tracking-wide font-medium">
-                        Email
-                      </label>
-                      <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        required
-                        value={form.email}
-                        onChange={handleChange}
-                        placeholder="your.email@example.com"
-                        className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 font-body text-sm text-foreground focus:outline-none focus:border-primary/60 focus:ring-2 focus:ring-primary/20 placeholder:text-muted-foreground/60 transition-all shadow-inner"
-                      />
-                    </div>
-                    <div className="form-field flex-1 flex flex-col" style={motionInitialStyle()}>
-                      <label htmlFor="message" className="text-foreground/85 block mb-2 font-body text-xs tracking-wide font-medium">
-                        Message
-                      </label>
-                      <textarea
-                        name="message"
-                        id="message"
-                        required
-                        rows={6}
-                        value={form.message}
-                        onChange={handleChange}
-                        placeholder="Your message..."
-                        className="w-full flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 font-body text-sm text-foreground focus:outline-none focus:border-primary/60 focus:ring-2 focus:ring-primary/20 placeholder:text-muted-foreground/60 resize-none transition-all shadow-inner"
-                      ></textarea>
-                    </div>
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={loading}
-                    className="submit-btn btn-primary w-full !py-3.5 group/btn"
-                    style={motionInitialStyle()}
-                  >
-                    {loading ? (
-                      <Loader2 className="animate-spin" size={18} />
-                    ) : (
-                      <Send className="group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform duration-300" size={18} />
-                    )}
-                    <span>{loading ? "Sending..." : "Send Message"}</span>
-                  </button>
-                </form>
+          <div ref={formCardRef} className="h-full glass-card rounded-2xl overflow-hidden flex flex-col border border-white/10" style={motionInitialStyle()}>
+            <form ref={formRef} onSubmit={handleSubmit} className="p-8 space-y-5 flex-1 flex flex-col">
+              <div className="space-y-5 flex-1">
+                <div className="form-field">
+                  <label htmlFor="name" className="text-foreground/85 block mb-2 font-body text-xs tracking-wide font-medium">
+                    Name
+                  </label>
+                  <input
+                    name="name"
+                    type="text"
+                    id="name"
+                    required
+                    value={form.name}
+                    onChange={handleChange}
+                    placeholder="Your name"
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 font-body text-sm text-foreground focus:outline-none focus:border-primary/60 focus:ring-2 focus:ring-primary/20 placeholder:text-muted-foreground/60 transition-all"
+                  />
+                </div>
+                <div className="form-field">
+                  <label htmlFor="email" className="text-foreground/85 block mb-2 font-body text-xs tracking-wide font-medium">
+                    Email
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    value={form.email}
+                    onChange={handleChange}
+                    placeholder="your.email@example.com"
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 font-body text-sm text-foreground focus:outline-none focus:border-primary/60 focus:ring-2 focus:ring-primary/20 placeholder:text-muted-foreground/60 transition-all"
+                  />
+                </div>
+                <div className="form-field flex-1 flex flex-col">
+                  <label htmlFor="message" className="text-foreground/85 block mb-2 font-body text-xs tracking-wide font-medium">
+                    Message
+                  </label>
+                  <textarea
+                    name="message"
+                    id="message"
+                    required
+                    rows={6}
+                    value={form.message}
+                    onChange={handleChange}
+                    placeholder="Your message..."
+                    className="w-full flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 font-body text-sm text-foreground focus:outline-none focus:border-primary/60 focus:ring-2 focus:ring-primary/20 placeholder:text-muted-foreground/60 resize-none transition-all"
+                  ></textarea>
+                </div>
               </div>
-            </TiltCard>
+
+              <button
+                type="submit"
+                disabled={loading}
+                className="submit-btn btn-primary w-full !py-3.5 group/btn"
+              >
+                {loading ? (
+                  <Loader2 className="animate-spin" size={18} />
+                ) : (
+                  <Send className="group-hover/btn:translate-x-0.5 transition-transform duration-200" size={18} />
+                )}
+                <span>{loading ? "Sending..." : "Send Message"}</span>
+              </button>
+            </form>
           </div>
         </div>
       </div>

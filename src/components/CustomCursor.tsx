@@ -3,12 +3,12 @@ import { createPortal } from 'react-dom';
 
 // Rubik's Cube Face Definitions (Standard Western Color Scheme)
 const FACES = [
-  { name: 'front', color: '#ef4444', transform: 'rotateY(0deg) translateZ(14px)' },    // Red
-  { name: 'back', color: '#f97316', transform: 'rotateY(180deg) translateZ(14px)' },  // Orange
-  { name: 'right', color: '#3b82f6', transform: 'rotateY(90deg) translateZ(14px)' },   // Blue
-  { name: 'left', color: '#22c55e', transform: 'rotateY(-90deg) translateZ(14px)' },  // Green
-  { name: 'top', color: '#f8fafc', transform: 'rotateX(90deg) translateZ(14px)' },     // White
-  { name: 'bottom', color: '#eab308', transform: 'rotateX(-90deg) translateZ(14px)' }, // Yellow
+  { name: 'front', color: '#ef4444', transform: 'rotateY(0deg) translateZ(9px)' },    // Red
+  { name: 'back', color: '#f97316', transform: 'rotateY(180deg) translateZ(9px)' },  // Orange
+  { name: 'right', color: '#3b82f6', transform: 'rotateY(90deg) translateZ(9px)' },   // Blue
+  { name: 'left', color: '#22c55e', transform: 'rotateY(-90deg) translateZ(9px)' },  // Green
+  { name: 'top', color: '#f8fafc', transform: 'rotateX(90deg) translateZ(9px)' },     // White
+  { name: 'bottom', color: '#eab308', transform: 'rotateX(-90deg) translateZ(9px)' }, // Yellow
 ];
 
 const CubeFace = ({
@@ -42,7 +42,6 @@ const CubeFace = ({
 const CustomCursor = () => {
   const cubeWrapperRef = useRef<HTMLDivElement>(null);
   const cubeRef = useRef<HTMLDivElement>(null);
-  const dotRef = useRef<HTMLDivElement>(null);
 
   const [isVisible, setIsVisible] = useState(false);
   const [isHovering, setIsHovering] = useState(false);
@@ -80,23 +79,21 @@ const CustomCursor = () => {
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    document.body.classList.add('has-custom-cursor');
-
     const onMouseMove = (e: MouseEvent) => {
       if (!isVisibleRef.current) {
         setIsVisible(true);
-        cubePos.current.x = e.clientX;
-        cubePos.current.y = e.clientY;
+        cubePos.current.x = e.clientX + 18;
+        cubePos.current.y = e.clientY + 20;
       }
 
       const prevX = mousePos.current.x;
       const prevY = mousePos.current.y;
-      mousePos.current.x = e.clientX;
-      mousePos.current.y = e.clientY;
+      mousePos.current.x = e.clientX + 18;
+      mousePos.current.y = e.clientY + 20;
 
       if (prevX > -50) {
-        velocity.current.x = (e.clientX - prevX) * 0.35;
-        velocity.current.y = (e.clientY - prevY) * 0.35;
+        velocity.current.x = (e.clientX + 18 - prevX) * 0.3;
+        velocity.current.y = (e.clientY + 20 - prevY) * 0.3;
       }
     };
 
@@ -169,17 +166,12 @@ const CustomCursor = () => {
         cubeRef.current.style.transform = `rotateX(${finalRotX}deg) rotateY(${finalRotY}deg)`;
       }
 
-      if (dotRef.current) {
-        dotRef.current.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
-      }
-
       animId = requestAnimationFrame(animate);
     };
 
     animId = requestAnimationFrame(animate);
 
     return () => {
-      document.body.classList.remove('has-custom-cursor');
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('mouseenter', onMouseEnter);
       window.removeEventListener('mouseleave', onMouseLeave);
@@ -199,57 +191,36 @@ const CustomCursor = () => {
   if (!mounted || typeof document === 'undefined') return null;
 
   return createPortal(
-    <>
+    <div
+      ref={cubeWrapperRef}
+      className="fixed top-0 left-0 pointer-events-none z-50 hidden md:block"
+      style={{
+        width: 18,
+        height: 18,
+        marginLeft: -9,
+        marginTop: -9,
+        perspective: 600,
+        opacity: isVisible ? 0.85 : 0,
+        transition: 'opacity 0.25s ease',
+        willChange: 'transform',
+        filter: isHovering
+          ? 'drop-shadow(0 0 8px rgba(168, 85, 247, 0.5)) drop-shadow(0 3px 6px rgba(0,0,0,0.5))'
+          : 'drop-shadow(0 3px 6px rgba(0,0,0,0.5))',
+      }}
+    >
       <div
-        ref={cubeWrapperRef}
-        className="fixed top-0 left-0 pointer-events-none z-[999999] hidden md:block"
+        ref={cubeRef}
+        className="relative w-full h-full"
         style={{
-          width: 28,
-          height: 28,
-          marginLeft: -14,
-          marginTop: -14,
-          perspective: 800,
-          opacity: isVisible ? 1 : 0,
-          transition: 'opacity 0.25s ease',
+          transformStyle: 'preserve-3d',
           willChange: 'transform',
-          filter: isHovering
-            ? 'drop-shadow(0 0 12px rgba(168, 85, 247, 0.6)) drop-shadow(0 4px 8px rgba(0,0,0,0.6))'
-            : 'drop-shadow(0 4px 10px rgba(0,0,0,0.65))',
         }}
       >
-        <div
-          ref={cubeRef}
-          className="relative w-full h-full"
-          style={{
-            transformStyle: 'preserve-3d',
-            willChange: 'transform',
-          }}
-        >
-          {FACES.map((face) => (
-            <CubeFace key={face.name} color={face.color} transform={face.transform} />
-          ))}
-        </div>
+        {FACES.map((face) => (
+          <CubeFace key={face.name} color={face.color} transform={face.transform} />
+        ))}
       </div>
-
-      <div
-        ref={dotRef}
-        className="fixed top-0 left-0 pointer-events-none z-[1000000] hidden md:block"
-        style={{
-          width: isHovering ? 6 : 4,
-          height: isHovering ? 6 : 4,
-          marginLeft: isHovering ? -3 : -2,
-          marginTop: isHovering ? -3 : -2,
-          borderRadius: '50%',
-          backgroundColor: isHovering ? '#c084fc' : '#ffffff',
-          boxShadow: isHovering
-            ? '0 0 10px #a855f7, 0 0 4px #ffffff'
-            : '0 0 6px rgba(255, 255, 255, 0.9), 0 0 2px rgba(0, 0, 0, 0.8)',
-          opacity: isVisible ? 1 : 0,
-          transition: 'width 0.2s ease, height 0.2s ease, margin 0.2s ease, opacity 0.25s ease, background-color 0.2s ease',
-          willChange: 'transform',
-        }}
-      />
-    </>,
+    </div>,
     document.body
   );
 };

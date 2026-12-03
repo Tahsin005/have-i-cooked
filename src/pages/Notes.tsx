@@ -159,36 +159,18 @@ const Notes = () => {
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-14 pb-32 relative z-10">
 
-        <div className="relative mb-12 sm:mb-16">
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight text-foreground max-w-3xl leading-[1.15]">
-            Engineering Notes &{" "}
-            <span className="bg-gradient-to-r from-primary via-purple-400 to-indigo-400 bg-clip-text text-transparent">
+        <div className="relative mb-10 sm:mb-12 border-b border-white/[0.08] pb-8">
+          <div className="section-label mb-2">Archive</div>
+          <h1 className="text-3xl sm:text-5xl font-display font-bold tracking-tight text-foreground max-w-3xl leading-[1.15]">
+            Engineering Notes &amp;{" "}
+            <span className="text-accent-3">
               Systems Library
             </span>
           </h1>
 
-          <p className="mt-4 font-body text-base sm:text-lg text-muted-foreground max-w-2xl leading-relaxed">
-            A curated library of technical whitepapers, system design blueprints, backend
-            architecture guides, and computer science references served directly from the assets
-            repository.
+          <p className="mt-3 font-body text-base sm:text-lg text-muted-foreground max-w-2xl leading-relaxed">
+            System design blueprints, backend architecture guides, and computer science references.
           </p>
-
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-8 pt-6 border-t border-white/5">
-            <div className="glass-card p-4 rounded-xl border border-white/5 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
-                <FileText className="w-5 h-5 text-primary" />
-              </div>
-              <div>
-                <div className="text-lg sm:text-xl font-bold font-display text-foreground">
-                  {NOTES_DATA.length}
-                </div>
-                <div className="text-[11px] text-muted-foreground font-mono tracking-wider">
-                  Documents
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
 
 

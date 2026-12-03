@@ -1,5 +1,5 @@
 import { ExternalLink, Github } from 'lucide-react';
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { prefersReducedMotion, motionInitialStyle } from '@/hooks/useGSAP';
@@ -48,7 +48,7 @@ const ProjectImageSlider = ({ images, projectName }: ProjectImageSliderProps) =>
 
   useEffect(() => {
     if (isHovered || images.length <= 1) return;
-    const interval = setInterval(next, 3000);
+    const interval = setInterval(next, 3500);
     return () => clearInterval(interval);
   }, [isHovered, next, images.length]);
 
@@ -68,7 +68,7 @@ const ProjectImageSlider = ({ images, projectName }: ProjectImageSliderProps) =>
             <img
               src={img}
               alt={`${projectName} screenshot ${i + 1}`}
-              className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110"
+              className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
             />
           </div>
         ))}
@@ -77,7 +77,7 @@ const ProjectImageSlider = ({ images, projectName }: ProjectImageSliderProps) =>
       <div
         className="absolute inset-x-0 bottom-0 h-10 pointer-events-none"
         style={{
-          background: 'linear-gradient(to top, hsl(var(--card, 240 10% 8%)) 0%, transparent 100%)',
+          background: 'linear-gradient(to top, hsl(var(--card, 246 45% 12%)) 0%, transparent 100%)',
         }}
       />
 
@@ -87,11 +87,11 @@ const ProjectImageSlider = ({ images, projectName }: ProjectImageSliderProps) =>
             <button
               key={i}
               onClick={() => setCurrent(i)}
-              className="rounded-full transition-all duration-300 cursor-pointer border-0 p-0 hover:scale-150"
+              className="rounded-full transition-all duration-300 cursor-pointer border-0 p-0"
               style={{
                 width: i === current ? '20px' : '6px',
                 height: '6px',
-                background: i === current ? 'hsl(var(--primary))' : 'rgba(255,255,255,0.5)',
+                background: i === current ? 'hsl(var(--primary))' : 'rgba(255,255,255,0.45)',
               }}
               aria-label={`Go to screenshot ${i + 1}`}
             />
@@ -102,337 +102,274 @@ const ProjectImageSlider = ({ images, projectName }: ProjectImageSliderProps) =>
   );
 };
 
+type ProjectCategory = "All" | "Full Stack" | "Backend & AI" | "Frontend";
+
+const PROJECTS = [
+  {
+    name: "AffPilot",
+    category: "Backend & AI" as const,
+    tech: ["Python", "Django", "React", "PostgreSQL", "RabbitMQ"],
+    description:
+      "AI content automation SaaS serving 1,000+ users. Built Shopify/CMS publishing integrations, RabbitMQ async pipelines, and a centralized payment layer across products.",
+    link: "https://affpilot.com/",
+    images: [affpilot1, affpilot2]
+  },
+  {
+    name: "E-Commerce Microservices",
+    category: "Backend & AI" as const,
+    tech: ["Node.js", "Express", "gRPC", "RabbitMQ", "Redis", "Docker"],
+    description:
+      "Multi-service backend separating users, catalog, cart, orders, and payments behind an API gateway, using gRPC for sync RPCs, RabbitMQ for async events, and Redis caching.",
+    source: "https://github.com/Tahsin005/ecommerce-microservices",
+    images: [ecommerceMicroservices]
+  },
+  {
+    name: "RAG Search Engine",
+    category: "Backend & AI" as const,
+    tech: ["Python", "Sentence Transformers", "Google GenAI", "NLTK", "NumPy"],
+    description:
+      "Hybrid retrieval engine combining BM25/TF-IDF keyword scoring with dense embeddings via Reciprocal Rank Fusion, plus CLIP multimodal lookup and cited Gemini answers.",
+    source: "https://github.com/Tahsin005/rag-search-engine",
+    images: [ragSearchEngine]
+  },
+  {
+    name: "Socially",
+    category: "Full Stack" as const,
+    tech: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "TanStack Query"],
+    description:
+      "Social feed and DM app built on Next.js 16 and PostgreSQL with cursor-paginated feeds, read receipts, polls, @mentions, reactions, and Clerk auth.",
+    link: "https://socially-orcin.vercel.app/",
+    source: "https://github.com/Tahsin005/Socially",
+    images: [socially1, socially2]
+  },
+  {
+    name: "Job Application Tracker",
+    category: "Full Stack" as const,
+    tech: ["Next.js", "MongoDB", "Redis", "Tailwind CSS", "reCAPTCHA"],
+    description:
+      "Kanban job pipeline app with drag-and-drop stages, ATS keyword scoring, AI cover-letter drafts, interview logs, and Redis-backed rate limiting.",
+    link: "https://job-application-tracker-site.vercel.app",
+    source: "https://github.com/Tahsin005/job-application-tracker",
+    images: [jat1, jat2, jat3]
+  },
+  {
+    name: "Northwind",
+    category: "Full Stack" as const,
+    tech: ["React", "Express", "PostgreSQL", "Polar", "Stream"],
+    description:
+      "Full-stack storefront with role-based admin inventory, Polar checkout, and embedded Stream chat/video customer support.",
+    link: "https://northwind-kappa.vercel.app/",
+    source: "https://github.com/Tahsin005/northwind",
+    images: [northwind, northwind1, northwind2, northwind3, northwind4, northwind5, northwind6]
+  },
+  {
+    name: "iBuiltThis",
+    category: "Full Stack" as const,
+    tech: ["Next.js", "PostgreSQL", "Drizzle", "Clerk", "Tailwind CSS"],
+    description:
+      "Product launch board for indie builders to publish tools, collect community upvotes, and track launch feedback.",
+    link: "https://ibuiltthis-three.vercel.app/",
+    source: "https://github.com/Tahsin005/ibuiltthis",
+    images: [ibuiltthis1, ibuiltthis2, ibuiltthis3]
+  },
+  {
+    name: "StoreIt",
+    category: "Full Stack" as const,
+    tech: ["Next.js", "Appwrite", "TypeScript", "React Dropzone", "shadcn/ui"],
+    description:
+      "Cloud file manager with email OTP auth, chunked drag-and-drop uploads, quota tracking, and shareable public links via Appwrite.",
+    link: "https://storeit-jet.vercel.app/",
+    source: "https://github.com/Tahsin005/store-it",
+    images: [storeit1, storeit2]
+  },
+  {
+    name: "Realtime Weather Dashboard",
+    category: "Frontend" as const,
+    tech: ["React", "TypeScript", "TanStack Query", "Zod", "Leaflet"],
+    description:
+      "Weather and air-quality dashboard with Zod-validated OpenWeatherMap responses, TanStack Query caching, and interactive Leaflet map layers.",
+    link: "https://realtime-weather-dashboard-delta.vercel.app/",
+    source: "https://github.com/Tahsin005/realtime-weather-dashboard",
+    images: [rtwd]
+  },
+  {
+    name: "World Atlas",
+    category: "Frontend" as const,
+    tech: ["React", "Tailwind CSS", "REST Countries API"],
+    description:
+      "Country explorer displaying currency, population, border links, and regional filters backed by the REST Countries API.",
+    link: "https://wrldatlas.vercel.app/",
+    source: "https://github.com/Tahsin005/world-atlas",
+    images: [country1, country2]
+  },
+  {
+    name: "Nike Landing Page",
+    category: "Frontend" as const,
+    tech: ["React", "Tailwind CSS"],
+    description:
+      "Responsive storefront landing page built to practice component composition and utility-first CSS layouts.",
+    link: "https://nike-mocha-delta.vercel.app/",
+    source: "https://github.com/Tahsin005/Nike-Landing-Page",
+    images: [nike1, nike2]
+  },
+];
+
+const FUN_PROJECTS = [
+  {
+    name: "Leet-Daemon",
+    description: "Distributed online judge running untrusted code inside Docker workers with strict CPU, memory, and network limits via gRPC + BullMQ.",
+    source: "https://github.com/Tahsin005/leet-daemon",
+    tech: ["Node.js", "TypeScript", "Docker", "gRPC", "Redis", "MongoDB"]
+  },
+  {
+    name: "Somewhat Simple AI Agent",
+    description: "CLI coding agent using Gemini 2.5 Flash tool-calling to inspect files, locate bugs, and apply edits.",
+    source: "https://github.com/Tahsin005/somewhat-simple-ai-agent",
+    tech: ["Python", "Google GenAI SDK", "Gemini API"]
+  },
+  {
+    name: "Database Backup Tool",
+    description: "Go CLI for automated PostgreSQL backups, restores, and retention checks.",
+    source: "https://github.com/Tahsin005/database-backup-tool",
+    tech: ["Go", "CLI"]
+  },
+  {
+    name: "Intersteller Omarchy Theme",
+    description: "Dark space palette and config theme for Hyprland, Neovim, and Omarchy desktops.",
+    source: "https://github.com/Tahsin005/intersteller-omarchy-theme",
+    tech: ["Hyprland", "CSS", "Neovim"]
+  },
+  {
+    name: "Matrix Image Rotator",
+    description: "Image rotation utility implementing 2D pixel matrix transforms in Go.",
+    source: "https://github.com/Tahsin005/matrix-image-rotator",
+    tech: ["Go", "Algorithms"]
+  },
+  {
+    name: "Termnote",
+    description: "Terminal markdown note-taking CLI written in Go.",
+    source: "https://github.com/Tahsin005/termnote",
+    tech: ["Go", "CLI", "Markdown"]
+  },
+  {
+    name: "Deen Daily",
+    description: "React Native app for location-based prayer times, Qibla direction, and fasting schedules.",
+    source: "https://github.com/Tahsin005/deen-daily",
+    tech: ["React Native", "Expo"]
+  },
+  {
+    name: "MiniGit VCS",
+    description: "Toy Git implementation in JavaScript supporting init, add, commit, log, and diff.",
+    source: "https://github.com/Tahsin005/minigit-vcs",
+    tech: ["JavaScript", "CLI"]
+  },
+  {
+    name: "Cyberdeck",
+    description: "Turns an Android phone into a configurable shortcut macro pad for Linux Wayland desktops.",
+    source: "https://github.com/Tahsin005/cyberdeck",
+    tech: ["Android", "Linux", "Bash", "Waybar"]
+  },
+  {
+    name: "Monochrome Emojis",
+    description: "Next.js endpoint serving monochrome SVG/Lucide badges for GitHub READMEs.",
+    source: "https://github.com/Tahsin005/monochrome-emojis",
+    link: "https://monochrome-emojis.vercel.app/",
+    tech: ["Next.js", "API", "SVG"]
+  },
+];
+
+const OPEN_SOURCE_PROJECTS = [
+  {
+    name: "Folderly",
+    description: "NPM CLI utility that sorts cluttered directories into categorized folders by extension.",
+    source: "https://github.com/Tahsin005/folderly",
+    tech: ["Node.js", "JavaScript", "CLI"]
+  },
+  {
+    name: "Node Snap",
+    description: "CLI scanner to recursively locate and purge stale node_modules directories.",
+    source: "https://github.com/Tahsin005/node-snap",
+    tech: ["NPM", "CLI"]
+  },
+  {
+    name: "Codeforces Stats Card",
+    description: "Contributor to an SVG stats-card generator for embedding Codeforces ratings in GitHub profiles.",
+    source: "https://github.com/Andrew-Velox/codeforces-stats",
+    tech: ["Next.js", "Codeforces"]
+  }
+];
+
+const CATEGORIES: ProjectCategory[] = ["All", "Backend & AI", "Full Stack", "Frontend"];
+
 const Projects = () => {
+  const [selectedCategory, setSelectedCategory] = useState<ProjectCategory>("All");
   const mainGridRef = useRef<HTMLDivElement>(null);
   const funGridRef = useRef<HTMLDivElement>(null);
   const openSourceGridRef = useRef<HTMLDivElement>(null);
-  const funHeaderRef = useRef<HTMLDivElement>(null);
-  const osHeaderRef = useRef<HTMLDivElement>(null);
 
-  const projects = [
-    {
-      name: "Socially",
-      tech: ["Next.js", "Tailwind CSS", "PostgreSQL", "Prisma", "TanStack Query", "TypeScript"],
-      description:
-        "A modern, feature-rich social network and direct messaging app built with Next.js 16 App Router, React 19, Prisma, and PostgreSQL. Features real-time DMs with read receipts, dual cursor-paginated feeds, interactive polls, multi-emoji reactions, @mentions, global search, and Clerk authentication.",
-      link: "https://socially-orcin.vercel.app/",
-      source: "https://github.com/Tahsin005/Socially",
-      images: [socially1, socially2]
-    },
-    {
-      name: "AffPilot",
-      tech: ["React", "Tailwind CSS", "Django", "PostgreSQL"],
-      description:
-        "AffPilot is an AI-powered content automation platform for creators and agencies. I worked on backend and integrations, implementing Shopify publishing and building a centralized payment system to handle transactions across AffPilot's suite of products.",
-      link: "https://affpilot.com/",
-      images: [affpilot1, affpilot2]
-    },
-    {
-      name: "Job Application Tracker",
-      tech: ["Next.js", "Tailwind CSS", "MongoDB", "Redis", "reCAPTCHA"],
-      description:
-        "An all-in-one AI career workspace designed to streamline the job hunt from lead discovery to offer negotiation. Built on Next.js 16, React 19, and MongoDB, it features interactive drag-and-drop pipelines, ATS compatibility scoring, instant AI generation of cover letters and LinkedIn outreach, interview journey logging, pipeline velocity analytics, and a tiered credit system with local payment integration.",
-      link: "https://job-application-tracker-site.vercel.app",
-      source: "https://github.com/Tahsin005/job-application-tracker",
-      images: [jat1, jat2, jat3]
-    },
-    {
-      name: "iBuiltThis",
-      tech: ["Next.js", "Tailwind CSS", "PostgreSQL", "Clerk", "Drizzle"],
-      description:
-        "A community platform for creators to showcase their apps, AI tools, SaaS products, and creative projects. Authentic launches, real builders, genuine feedback.",
-      link: "https://ibuiltthis-three.vercel.app/",
-      source: "https://github.com/Tahsin005/ibuiltthis",
-      images: [ibuiltthis1, ibuiltthis2, ibuiltthis3]
-    },
-    {
-      name: "E-Commerce Microservices",
-      tech: ["Express", "gRPC", "Redis", "RabbitMQ", "Docker", "Node.js"],
-      description:
-        "A production-grade E-Commerce backend built with a Node.js microservices architecture. Features gRPC for high-performance inter-service communication, RabbitMQ for async event-driven messaging, Redis caching for low-latency responses, and a centralized API Gateway — all containerized with Docker for seamless deployment.",
-      source: "https://github.com/Tahsin005/ecommerce-microservices",
-      images: [ecommerceMicroservices]
-    },
-    {
-      name: "RAG Search Engine",
-      tech: ["Python", "Sentence Transformers", "Google GenAI", "NLTK", "NumPy", "Pillow"],
-      description:
-        "A comprehensive Retrieval-Augmented Generation search engine implementing keyword (BM25/TF-IDF), semantic (sentence-transformers), and hybrid (Reciprocal Rank Fusion) search paradigms. Integrates Google GenAI (Gemini/Gemma) and CLIP embeddings for multimodal image-to-text queries and context-aware conversational responses with accurate source citations.",
-      source: "https://github.com/Tahsin005/rag-search-engine",
-      images: [ragSearchEngine]
-    },
-    {
-      name: "Northwind",
-      tech: ["React", "Tailwind CSS", "Express", "PostgreSQL", "Polar", "Stream"],
-      description:
-        "Northwind is a high-performance, full-stack e-commerce platform designed for modern retail. It seamlessly integrates product management, secure checkout, and real-time customer support via chat and video calls, providing a premium experience for both customers and administrators.",
-      link: "https://northwind-kappa.vercel.app/",
-      source: "https://github.com/Tahsin005/northwind",
-      images: [northwind, northwind1, northwind2, northwind3, northwind4, northwind5, northwind6]
-    },
-    {
-      name: "StoreIt",
-      tech: ["Next.js", "Tailwind CSS", "Appwrite", "React Dropzone", "shadcn/ui"],
-      description:
-        "StoreIt is a modern, full-stack cloud storage solution built with Next.js 16, TypeScript, and Appwrite. It offers a secure, intuitive platform for users to upload, manage, and share files with a premium user experience. Features include secure email-based OTP authentication, real-time upload progress, drag-and-drop file management, shareable public links, and a comprehensive dashboard for file organization and retrieval.",
-      link: "https://storeit-jet.vercel.app/",
-      source: "https://github.com/Tahsin005/store-it",
-      images: [storeit1, storeit2]
-    },
-    {
-      name: "Realtime Weather Dashboard",
-      tech: ["React", "Tailwind CSS", "TypeScript", "OpenWeatherMap", "Zod", "TanStack Query", "Leaflet"],
-      description:
-        "A high-performance, interactive weather dashboard that delivers real-time meteorological data, forecasts, and air quality indices. It features an interactive cartographic map with dynamic weather overlays and a responsive, beautifully crafted UI with seamless light/dark mode support.",
-      link: "https://realtime-weather-dashboard-delta.vercel.app/",
-      source: "https://github.com/Tahsin005/realtime-weather-dashboard",
-      images: [rtwd]
-    },
-    {
-      name: "World Atlas",
-      tech: ["React", "Tailwind CSS", "REST Countries API"],
-      description:
-        "A high-performance, modern cartographic intelligence dashboard built with React and the REST Countries API. Engineered with a futuristic Liquid Glass design language, World Atlas delivers an immersive planetary registry featuring real-time atmospheric telemetry, multi-node currency exchange dynamics, interactive geospatial coordinate mapping, and zero-latency orbital scanning with offline resilience.",
-      link: "https://wrldatlas.vercel.app/",
-      source: "https://github.com/Tahsin005/world-atlas",
-      images: [country1, country2]
-    },
-    {
-      name: "Nike Landing Page",
-      tech: ["React", "Tailwind CSS"],
-      description:
-        "A sleek, responsive e-commerce landing page inspired by Nike's branding. Built with React.js and Tailwind CSS, it showcases advanced layout techniques, reusable components, and modern UI design tailored for all screen sizes.",
-      link: "https://nike-mocha-delta.vercel.app/",
-      source: "https://github.com/Tahsin005/Nike-Landing-Page",
-      images: [nike1, nike2]
-    },
-  ];
+  const visibleProjects = useMemo(() => {
+    if (selectedCategory === "All") return PROJECTS;
+    return PROJECTS.filter((p) => p.category === selectedCategory);
+  }, [selectedCategory]);
 
-  const funProjects = [
-    {
-      name: "Leet-Daemon",
-      description: "A scalable, LeetCode-style microservices platform for securely evaluating untrusted user code. Features three Node.js/TypeScript microservices communicating via gRPC, MongoDB persistence, BullMQ with Redis for async job queuing, and a highly secure Docker-based evaluation worker with strict CPU, memory, and network constraints.",
-      source: "https://github.com/Tahsin005/leet-daemon",
-      tech: ["Node.js", "TypeScript", "Docker", "gRPC", "Redis", "MongoDB"]
-    },
-    {
-      name: "Somewhat Simple AI Agent",
-      description: "A lightweight, autonomous AI agent that interprets natural language prompts to independently navigate codebases, find bugs, and execute code fixes using the Google GenAI SDK (Gemini 2.5 Flash) with a robust tool-calling architecture.",
-      source: "https://github.com/Tahsin005/somewhat-simple-ai-agent",
-      tech: ["Python", "Google GenAI SDK", "Gemini API"]
-    },
-    {
-      name: "Database Backup Tool",
-      description: "A command-line utility written in Go for backing up, restoring, and monitoring PostgreSQL databases",
-      source: "https://github.com/Tahsin005/database-backup-tool",
-      tech: ["Go", "CLI"]
-    },
-    {
-      name: "Intersteller Omarchy Theme",
-      description: "Intersteller inspired deep-space and accretion disk palette for the Omarchy ecosystem.",
-      source: "https://github.com/Tahsin005/intersteller-omarchy-theme",
-      tech: ["Hyprland", "CSS", "Neovim"]
-    },
-    {
-      name: "Matrix Image Rotator",
-      description: "Converts images to 2D pixel matrices and applies matrix algorithms for rotation.",
-      source: "https://github.com/Tahsin005/matrix-image-rotator",
-      tech: ["Go", "Algorithms"]
-    },
-    {
-      name: "Termnote",
-      description: "A high-performance, CLI-based markdown note-taking application written in Golang.",
-      source: "https://github.com/Tahsin005/termnote",
-      tech: ["Go", "CLI", "Markdown"]
-    },
-    {
-      name: "Deen Daily",
-      description: "React Native application providing prayer times, Qibla, and fasting schedules based on location.",
-      source: "https://github.com/Tahsin005/deen-daily",
-      tech: ["React Native", "Expo"]
-    },
-    {
-      name: "MiniGit VCS",
-      description: "Minimal version control system in JavaScript implementing init, add, commit, log, and diff.",
-      source: "https://github.com/Tahsin005/minigit-vcs",
-      tech: ["JavaScript", "CLI"]
-    },
-    {
-      name: "Cyberdeck",
-      description: "A physical-style macro deck that repurposes an Android phone into a Stream Deck for Linux desktops.",
-      source: "https://github.com/Tahsin005/cyberdeck",
-      tech: ["Android", "Linux", "Bash", "Waybar"]
-    },
-    {
-      name: "Monochrome Emojis",
-      description: "A tiny Next.js API that serves customizable monochrome SVG and Lucide icons on demand, built for embedding in GitHub READMEs.",
-      source: "https://github.com/Tahsin005/monochrome-emojis",
-      link: "https://monochrome-emojis.vercel.app/",
-      tech: ["Next.js", "API", "SVG"]
-    },
-  ];
-
-  const openSourceProjects = [
-    {
-      name: "Folderly",
-      description: "A CLI based npm package for automatically organizing files into categorized folders.",
-      source: "https://github.com/Tahsin005/folderly",
-      tech: ["Node.js", "JavaScript", "CLI"]
-    },
-    {
-      name: "Node Snap",
-      description: "A simple and efficient CLI tool to recursively find and delete node_modules directories from your project and its subdirectories.",
-      source: "https://github.com/Tahsin005/node-snap",
-      tech: ["NPM", "CLI"]
-    },
-    {
-      name: "Codeforces Stats Card",
-      description: "A tool to generate your Codeforces stats card for profile README",
-      source: "https://github.com/Andrew-Velox/codeforces-stats",
-      tech: ["Next.js", "Codeforces"]
-    }
-  ];
-
-  // GSAP grid reveals for all project sections
   useEffect(() => {
     if (prefersReducedMotion()) return;
 
     const ctx = gsap.context(() => {
-      // Main projects grid — each card reveals individually
       if (mainGridRef.current) {
         const cards = mainGridRef.current.querySelectorAll('.project-card');
-        cards.forEach((card, i) => {
-          // Alternate fly-in direction based on column position (3-col grid)
-          const col = i % 3;
-          const fromX = col === 0 ? -50 : col === 2 ? 50 : 0;
-          const fromRotation = col === 0 ? -3 : col === 2 ? 3 : 0;
-
-          gsap.fromTo(
-            card,
-            {
-              y: 60,
-              x: fromX,
-              opacity: 0,
-              scale: 0.92,
-              rotation: fromRotation,
-            },
-            {
-              y: 0,
-              x: 0,
-              opacity: 1,
-              scale: 1,
-              rotation: 0,
-              duration: 0.8,
-              ease: 'power3.out',
-              scrollTrigger: {
-                trigger: card,
-                start: 'top 90%',
-                toggleActions: 'play none none none',
-              },
-            }
-          );
-
-          // Tech tags pop in with bounce
-          const tags = card.querySelectorAll('.tech-tag');
-          if (tags.length > 0) {
-            gsap.fromTo(
-              tags,
-              { scale: 0, opacity: 0 },
-              {
-                scale: 1,
-                opacity: 1,
-                duration: 0.35,
-                stagger: 0.04,
-                ease: 'back.out(2.5)',
-                scrollTrigger: {
-                  trigger: card,
-                  start: 'top 82%',
-                  toggleActions: 'play none none none',
-                },
-              }
-            );
-          }
-        });
-      }
-
-      // Fun projects stagger fly-up
-      if (funGridRef.current) {
-        const funCards = funGridRef.current.querySelectorAll('.fun-card');
-        funCards.forEach((card, i) => {
-          gsap.fromTo(
-            card,
-            { y: 50, opacity: 0, scale: 0.95 },
-            {
-              y: 0,
-              opacity: 1,
-              scale: 1,
-              duration: 0.7,
-              ease: 'power3.out',
-              scrollTrigger: {
-                trigger: card,
-                start: 'top 90%',
-                toggleActions: 'play none none none',
-              },
-            }
-          );
-        });
-      }
-
-      // Fun section header
-      if (funHeaderRef.current) {
         gsap.fromTo(
-          funHeaderRef.current,
-          { y: 40, opacity: 0 },
+          cards,
+          { y: 14, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.8,
-            ease: 'power3.out',
+            duration: 0.4,
+            stagger: 0.04,
+            ease: 'power2.out',
             scrollTrigger: {
-              trigger: funHeaderRef.current,
-              start: 'top 85%',
+              trigger: mainGridRef.current,
+              start: 'top 88%',
               toggleActions: 'play none none none',
             },
           }
         );
       }
 
-      // Open source projects stagger fly-up
-      if (openSourceGridRef.current) {
-        const osCards = openSourceGridRef.current.querySelectorAll('.os-card');
-        osCards.forEach((card) => {
-          gsap.fromTo(
-            card,
-            { y: 50, opacity: 0, scale: 0.95 },
-            {
-              y: 0,
-              opacity: 1,
-              scale: 1,
-              duration: 0.7,
-              ease: 'power3.out',
-              scrollTrigger: {
-                trigger: card,
-                start: 'top 90%',
-                toggleActions: 'play none none none',
-              },
-            }
-          );
-        });
-      }
-
-      // OS section header
-      if (osHeaderRef.current) {
+      if (funGridRef.current) {
+        const funCards = funGridRef.current.querySelectorAll('.fun-card');
         gsap.fromTo(
-          osHeaderRef.current,
-          { y: 40, opacity: 0 },
+          funCards,
+          { y: 14, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.8,
-            ease: 'power3.out',
+            duration: 0.4,
+            stagger: 0.03,
+            ease: 'power2.out',
             scrollTrigger: {
-              trigger: osHeaderRef.current,
-              start: 'top 85%',
+              trigger: funGridRef.current,
+              start: 'top 88%',
+              toggleActions: 'play none none none',
+            },
+          }
+        );
+      }
+
+      if (openSourceGridRef.current) {
+        const osCards = openSourceGridRef.current.querySelectorAll('.os-card');
+        gsap.fromTo(
+          osCards,
+          { y: 14, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.4,
+            stagger: 0.04,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: openSourceGridRef.current,
+              start: 'top 88%',
               toggleActions: 'play none none none',
             },
           }
@@ -449,21 +386,45 @@ const Projects = () => {
         <SectionHeader
           title="Featured"
           titleHighlight="Projects"
-          subtitle="A collection of production applications, systems, and platforms I've built."
+          subtitle="Production applications, distributed backend architectures, and developer tools."
         />
 
+        <div className="flex flex-wrap items-center gap-2 mb-8">
+          {CATEGORIES.map((category) => {
+            const active = selectedCategory === category;
+            const count =
+              category === "All"
+                ? PROJECTS.length
+                : PROJECTS.filter((p) => p.category === category).length;
+
+            return (
+              <button
+                key={category}
+                type="button"
+                onClick={() => setSelectedCategory(category)}
+                className={`px-4 py-1.5 rounded-full font-display text-xs font-medium transition-colors border ${
+                  active
+                    ? "bg-primary text-primary-foreground border-primary"
+                    : "bg-white/[0.03] text-muted-foreground border-white/10 hover:text-foreground hover:border-white/20"
+                }`}
+              >
+                {category} <span className="font-mono opacity-75 ml-1">{count}</span>
+              </button>
+            );
+          })}
+        </div>
+
         <div ref={mainGridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projects.map((project, index) => (
+          {visibleProjects.map((project) => (
             <div
-              key={index}
+              key={project.name}
               className="project-card"
-              style={motionInitialStyle()}
             >
-              <div className="glass-card glass-shimmer glass-hover flex flex-col group rounded-2xl h-full overflow-hidden border border-white/10 transition-all duration-500">
+              <div className="glass-card glass-hover flex flex-col group rounded-2xl h-full overflow-hidden border border-white/10">
                 <ProjectImageSlider images={project.images} projectName={project.name} />
 
                 <div className="flex flex-col flex-1 p-6">
-                  <div className="flex justify-between items-start mb-3">
+                  <div className="flex justify-between items-start mb-2.5">
                     <h3 className="card-title leading-[1.3] group-hover:text-primary transition-colors">
                       {project.name}
                     </h3>
@@ -497,13 +458,9 @@ const Projects = () => {
                     {project.description}
                   </p>
 
-                  <div className="flex flex-wrap gap-2 mt-auto">
-                    {project.tech.map((tech, techIndex) => (
-                      <span
-                        key={techIndex}
-                        className="tech-tag"
-                        style={motionInitialStyle({ opacity: 0, transform: 'scale(0)' })}
-                      >
+                  <div className="flex flex-wrap gap-1.5 mt-auto">
+                    {project.tech.map((tech) => (
+                      <span key={tech} className="tech-tag !text-[11px] !px-2.5 !py-0.5">
                         {tech}
                       </span>
                     ))}
@@ -514,118 +471,103 @@ const Projects = () => {
           ))}
         </div>
 
-        <div className="mt-28">
-          <div ref={funHeaderRef} className="mb-14 text-center" style={motionInitialStyle()}>
-            <h3 className="font-display text-[clamp(32px,6vw,56px)] font-bold tracking-tight mb-4">
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/70">Fun & Cool </span>
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary via-purple-400 to-accent-3">Experiments</span>
-            </h3>
-            <div className="w-16 h-[2px] mx-auto mb-4 bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
-            <p className="section-subtitle">
-              Smaller projects, CLI tools, and creative experiments I've worked on.
+        <div className="mt-24">
+          <div className="mb-8 border-b border-white/[0.08] pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <p className="font-body text-sm text-muted-foreground">
+              Smaller utilities, Go CLIs, and architecture sandboxes.
             </p>
           </div>
 
-          <div ref={funGridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-28">
-            {funProjects.map((project, index) => (
-              <div key={index} className="fun-card" style={motionInitialStyle()}>
-                <div className="glass-card glass-hover p-6 rounded-2xl h-full flex flex-col group border border-white/10 transition-all duration-500 relative overflow-hidden">
-                  <div className="relative z-10 flex flex-col h-full">
-                    <div className="flex justify-between items-start mb-4">
-                      <h4 className="card-title group-hover:text-primary transition-colors">
-                        {project.name}
-                      </h4>
-                      <div className="flex gap-2">
-                        {project.source && (
-                          <a
-                            href={project.source}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="btn-icon"
-                            title="View Source Code"
-                          >
-                            <Github size={17} />
-                          </a>
-                        )}
-                        {project.link && (
-                          <a
-                            href={project.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="btn-icon"
-                            title="Live Demo"
-                          >
-                            <ExternalLink size={17} />
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                    <p className="font-body text-sm leading-relaxed text-muted-foreground mb-6 flex-1">
-                      {project.description}
-                    </p>
-                    <div className="flex flex-wrap gap-2">
-                      {project.tech.map((tech, techIndex) => (
-                        <span
-                          key={techIndex}
-                          className="tech-tag"
+          <div ref={funGridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-20">
+            {FUN_PROJECTS.map((project) => (
+              <div key={project.name} className="fun-card" style={motionInitialStyle()}>
+                <div className="glass-card glass-hover p-5 rounded-2xl h-full flex flex-col group border border-white/10">
+                  <div className="flex justify-between items-start mb-3">
+                    <h4 className="font-display text-base font-semibold tracking-tight text-foreground group-hover:text-primary transition-colors">
+                      {project.name}
+                    </h4>
+                    <div className="flex gap-1.5 shrink-0 ml-2">
+                      {project.source && (
+                        <a
+                          href={project.source}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-icon !w-8 !h-8"
+                          title="View Source Code"
                         >
-                          {tech}
-                        </span>
-                      ))}
+                          <Github size={15} />
+                        </a>
+                      )}
+                      {project.link && (
+                        <a
+                          href={project.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-icon !w-8 !h-8"
+                          title="Live Demo"
+                        >
+                          <ExternalLink size={15} />
+                        </a>
+                      )}
                     </div>
+                  </div>
+                  <p className="font-body text-sm leading-relaxed text-muted-foreground mb-4 flex-1">
+                    {project.description}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.tech.map((tech) => (
+                      <span key={tech} className="tech-tag !text-[11px] !px-2.5 !py-0.5">
+                        {tech}
+                      </span>
+                    ))}
                   </div>
                 </div>
               </div>
             ))}
           </div>
 
-          <div ref={osHeaderRef} className="mb-14 text-center" style={motionInitialStyle()}>
-            <h3 className="font-display text-[clamp(32px,6vw,56px)] font-bold tracking-tight mb-4">
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/70">Open </span>
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary via-purple-400 to-accent-3">Source</span>
-            </h3>
-            <div className="w-16 h-[2px] mx-auto mb-4 bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
-            <p className="section-subtitle">
-              Open-source tools, developer utilities, and community contributions.
+          <div className="mb-8 border-b border-white/[0.08] pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <h3 className="font-display text-2xl md:text-3xl font-bold tracking-tight text-foreground">
+                Open Source
+              </h3>
+            </div>
+            <p className="font-body text-sm text-muted-foreground">
+              Published npm utilities and community contributions.
             </p>
           </div>
 
-          <div ref={openSourceGridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {openSourceProjects.map((project, index) => (
-              <div key={index} className="os-card" style={motionInitialStyle()}>
-                <div className="glass-card glass-hover p-6 rounded-2xl h-full flex flex-col group border border-white/10 transition-all duration-500 relative overflow-hidden">
-                  <div className="relative z-10 flex flex-col h-full">
-                    <div className="flex justify-between items-start mb-4">
-                      <h4 className="card-title group-hover:text-primary transition-colors">
-                        {project.name}
-                      </h4>
-                      <div className="flex gap-2">
-                        {project.source && (
-                          <a
-                            href={project.source}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="btn-icon"
-                            title="View Source Code"
-                          >
-                            <Github size={17} />
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                    <p className="font-body text-sm leading-relaxed text-muted-foreground mb-6 flex-1">
-                      {project.description}
-                    </p>
-                    <div className="flex flex-wrap gap-2">
-                      {project.tech.map((tech, techIndex) => (
-                        <span
-                          key={techIndex}
-                          className="tech-tag"
+          <div ref={openSourceGridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {OPEN_SOURCE_PROJECTS.map((project) => (
+              <div key={project.name} className="os-card" style={motionInitialStyle()}>
+                <div className="glass-card glass-hover p-5 rounded-2xl h-full flex flex-col group border border-white/10">
+                  <div className="flex justify-between items-start mb-3">
+                    <h4 className="font-display text-base font-semibold tracking-tight text-foreground group-hover:text-primary transition-colors">
+                      {project.name}
+                    </h4>
+                    <div className="flex gap-1.5 shrink-0 ml-2">
+                      {project.source && (
+                        <a
+                          href={project.source}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-icon !w-8 !h-8"
+                          title="View Source Code"
                         >
-                          {tech}
-                        </span>
-                      ))}
+                          <Github size={15} />
+                        </a>
+                      )}
                     </div>
+                  </div>
+                  <p className="font-body text-sm leading-relaxed text-muted-foreground mb-4 flex-1">
+                    {project.description}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.tech.map((tech) => (
+                      <span key={tech} className="tech-tag !text-[11px] !px-2.5 !py-0.5">
+                        {tech}
+                      </span>
+                    ))}
                   </div>
                 </div>
               </div>

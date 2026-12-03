@@ -6,7 +6,6 @@ import {
   Eye,
   Download,
   ExternalLink,
-  Sparkles,
   Youtube,
   ShieldCheck,
   Zap,
@@ -53,52 +52,22 @@ const Courses = () => {
       if (!gridRef.current) return;
 
       const cards = gridRef.current.querySelectorAll(".course-card");
-      cards.forEach((card, i) => {
-        gsap.fromTo(
-          card,
-          {
-            x: i % 2 === 0 ? -40 : 40,
-            y: 30,
-            opacity: 0,
-            scale: 0.94,
+      gsap.fromTo(
+        cards,
+        { y: 14, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.45,
+          stagger: 0.08,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: gridRef.current,
+            start: "top 88%",
+            toggleActions: "play none none none",
           },
-          {
-            x: 0,
-            y: 0,
-            opacity: 1,
-            scale: 1,
-            duration: 0.9,
-            delay: i * 0.15,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: card,
-              start: "top 88%",
-              toggleActions: "play none none none",
-            },
-          }
-        );
-
-        // Learning items stagger
-        const items = card.querySelectorAll(".learning-item");
-        if (items.length > 0) {
-          gsap.fromTo(
-            items,
-            { x: -20, opacity: 0 },
-            {
-              x: 0,
-              opacity: 1,
-              duration: 0.5,
-              stagger: 0.1,
-              ease: "power2.out",
-              scrollTrigger: {
-                trigger: card,
-                start: "top 80%",
-                toggleActions: "play none none none",
-              },
-            }
-          );
         }
-      });
+      );
     });
 
     return () => ctx.revert();
@@ -109,8 +78,8 @@ const Courses = () => {
       <div className="max-w-6xl mx-auto relative z-10">
         <SectionHeader
           title="Courses &"
-          titleHighlight="Certifications"
-          subtitle="Continuous learning, professional development, and featured milestones."
+          titleHighlight="Podcast"
+          subtitle="Structured CS fundamentals training and featured interview."
         />
 
         <div
@@ -159,7 +128,6 @@ const Courses = () => {
                         <div
                           key={i}
                           className="learning-item flex items-start text-foreground/80 group-hover:text-foreground/95 transition-colors duration-300"
-                          style={motionInitialStyle()}
                         >
                           <CheckCircle2
                             size={16}
@@ -241,8 +209,7 @@ const Courses = () => {
                     </div>
 
                     <span className="eyebrow-label text-primary bg-primary/10 border border-primary/20 px-3 py-1 rounded-full flex items-center gap-1.5 flex-shrink-0">
-                      <Sparkles size={12} />
-                      Featured Story
+                      Podcast
                     </span>
                   </div>
 

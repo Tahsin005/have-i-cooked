@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { prefersReducedMotion } from '@/hooks/useGSAP';
+import { prefersReducedMotion, motionInitialStyle } from '@/hooks/useGSAP';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -9,10 +9,11 @@ interface SectionHeaderProps {
   title: string;
   titleHighlight?: string;
   subtitle: string;
+  label?: string;
   className?: string;
 }
 
-const SectionHeader = ({ title, titleHighlight, subtitle, className = '' }: SectionHeaderProps) => {
+const SectionHeader = ({ title, titleHighlight, subtitle, label, className = '' }: SectionHeaderProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const subtitleRef = useRef<HTMLParagraphElement>(null);
@@ -94,10 +95,13 @@ const SectionHeader = ({ title, titleHighlight, subtitle, className = '' }: Sect
               <span
                 className={`header-word-inner ${
                   isHighlight
-                    ? 'bg-clip-text text-transparent bg-gradient-to-r from-primary/80 to-primary/40'
-                    : 'bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/50'
+                    ? 'bg-clip-text text-transparent bg-gradient-to-r from-primary via-purple-400 to-accent-3'
+                    : 'bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/70'
                 }`}
-                style={{ display: 'inline-block', transform: 'translateY(110%)' }}
+                style={{
+                  display: 'inline-block',
+                  ...(motionInitialStyle({ transform: 'translateY(110%)' }) || {}),
+                }}
               >
                 {word}
               </span>
@@ -112,22 +116,22 @@ const SectionHeader = ({ title, titleHighlight, subtitle, className = '' }: Sect
 
   return (
     <div ref={containerRef} className={`mb-16 text-center ${className}`}>
-      <div className="section-label mb-3"></div>
+      {label && <div className="section-label mb-3">{label}</div>}
       <h2
         ref={titleRef}
-        className="font-display text-[clamp(40px,8vw,80px)] font-bold tracking-tighter mb-4"
+        className="section-title mb-4"
       >
         {renderTitle()}
       </h2>
       <div
         ref={lineRef}
         className="w-16 h-[2px] mx-auto mb-4 bg-gradient-to-r from-transparent via-primary/50 to-transparent origin-center"
-        style={{ transform: 'scaleX(0)' }}
+        style={motionInitialStyle({ transform: 'scaleX(0)' })}
       />
       <p
         ref={subtitleRef}
-        className="font-display text-[18px] md:text-[22px] text-foreground/60 max-w-2xl mx-auto"
-        style={{ opacity: 0 }}
+        className="section-subtitle"
+        style={motionInitialStyle()}
       >
         {subtitle}
       </p>

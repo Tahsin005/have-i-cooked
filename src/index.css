@@ -11,13 +11,13 @@
     --popover: 246 45% 12%;
     --popover-foreground: 220 25% 92%;
     --primary: 272 80% 55%;
-    --primary-foreground: 248 50% 6%;
+    --primary-foreground: 0 0% 98%;
     --secondary: 246 35% 18%;
     --secondary-foreground: 220 25% 92%;
     --muted: 246 35% 18%;
-    --muted-foreground: 228 15% 55%;
+    --muted-foreground: 228 18% 66%;
     --accent: 272 80% 55%;
-    --accent-foreground: 248 50% 6%;
+    --accent-foreground: 0 0% 98%;
     --accent-2: 285 85% 65%;
     --accent-3: 258 90% 70%;
     --success: 160 84% 39%;
@@ -46,6 +46,7 @@
     --shadow-code: 0 4px 20px hsl(250 40% 6% / 0.8);
     --font-display: 'Space Grotesk', sans-serif;
     --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
   }
 }
 
@@ -95,7 +96,7 @@
 
 @layer components {
   .code-block {
-    @apply bg-code-bg border border-border rounded-xl p-4 font-sans text-sm shadow-code;
+    @apply bg-code-bg border border-border rounded-xl p-4 font-mono text-sm shadow-code;
   }
 
   .line-number {
@@ -156,10 +157,30 @@
 
   .section-title {
     @apply font-display text-foreground;
-    font-size: clamp(32px, 5vw, 42px);
+    font-size: clamp(40px, 8vw, 80px);
     font-weight: 700;
-    letter-spacing: -0.01em;
-    line-height: 1.1;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+  }
+
+  .section-subtitle {
+    @apply font-body text-base md:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed;
+  }
+
+  .card-title {
+    @apply font-display text-lg md:text-xl font-semibold tracking-tight text-foreground;
+  }
+
+  .eyebrow-label {
+    @apply font-display text-[11px] font-medium tracking-[0.15em];
+  }
+
+  .meta-label {
+    @apply font-mono text-[11px] uppercase tracking-wider text-muted-foreground;
+  }
+
+  .dialog-glass {
+    @apply bg-background/95 backdrop-blur-2xl border border-white/15 rounded-2xl shadow-[0_24px_64px_rgba(0,0,0,0.85),inset_0_1px_1px_rgba(255,255,255,0.12)] overflow-hidden;
   }
 
   .hero-tag {

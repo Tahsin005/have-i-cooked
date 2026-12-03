@@ -1,11 +1,11 @@
 import React, { useRef, useState, useEffect } from "react";
 import emailjs from "@emailjs/browser";
-import toast, { Toaster } from "react-hot-toast";
+import { toast } from "sonner";
 import { Mail, MapPin, Send, Loader2, Linkedin, Github, BookOpen } from "lucide-react";
 import { TiltCard } from "./TiltCard";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { prefersReducedMotion } from "@/hooks/useGSAP";
+import { prefersReducedMotion, motionInitialStyle } from "@/hooks/useGSAP";
 import SectionHeader from "./SectionHeader";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -160,11 +160,11 @@ const Contact = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
           <div ref={leftColRef} className="space-y-8 h-full flex flex-col">
-            <div className="contact-left-card flex-1" style={{ opacity: 0 }}>
+            <div className="contact-left-card flex-1" style={motionInitialStyle()}>
               <TiltCard className="h-full">
                 <div className="glass-card glass-hover p-8 rounded-2xl h-full border border-white/10 transition-all duration-500 overflow-hidden relative group">
                   <div style={{ transform: 'translateZ(30px)' }}>
-                    <h3 className="text-2xl font-display font-bold mb-8 tracking-wider text-foreground transition-colors">
+                    <h3 className="card-title text-xl md:text-2xl mb-8">
                       Contact Information
                     </h3>
                     <div className="space-y-8">
@@ -173,8 +173,8 @@ const Contact = () => {
                           <Mail size={22} />
                         </div>
                         <div>
-                          <p className="font-display text-[12px] uppercase tracking-wide text-foreground/50 mb-1.5">Email</p>
-                          <a href="mailto:tahsin.ferdous3546@gmail.com" className="font-display text-[14px] md:text-[16px] leading-[1.6] text-foreground/80 hover:text-primary transition-colors font-medium">
+                          <p className="eyebrow-label text-muted-foreground mb-1.5">Email</p>
+                          <a href="mailto:tahsin.ferdous3546@gmail.com" className="font-body text-sm md:text-base leading-relaxed text-foreground/90 hover:text-primary transition-colors font-medium">
                             tahsin.ferdous3546@gmail.com
                           </a>
                         </div>
@@ -184,8 +184,8 @@ const Contact = () => {
                           <MapPin size={22} />
                         </div>
                         <div>
-                          <p className="font-display text-[12px] uppercase tracking-wide text-foreground/50 mb-1.5">Location</p>
-                          <p className="font-display text-[14px] md:text-[16px] leading-[1.6] text-foreground/80 font-medium transition-colors">Dhaka, Bangladesh (UTC+6)</p>
+                          <p className="eyebrow-label text-muted-foreground mb-1.5">Location</p>
+                          <p className="font-body text-sm md:text-base leading-relaxed text-foreground/90 font-medium transition-colors">Dhaka, Bangladesh (UTC+6)</p>
                         </div>
                       </div>
                     </div>
@@ -194,12 +194,12 @@ const Contact = () => {
               </TiltCard>
             </div>
 
-            <div className="contact-left-card flex-1" style={{ opacity: 0 }}>
+            <div className="contact-left-card flex-1" style={motionInitialStyle()}>
               <TiltCard className="h-full">
                 <div className="glass-card glass-hover p-8 rounded-2xl h-full border border-white/10 transition-all duration-500 overflow-hidden relative group">
                   <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                   <div style={{ transform: 'translateZ(30px)' }}>
-                    <h3 className="text-2xl font-display font-bold mb-8 tracking-wider text-foreground transition-colors">
+                    <h3 className="card-title text-xl md:text-2xl mb-8">
                       Social Links
                     </h3>
                     <div className="flex flex-wrap gap-3">
@@ -237,15 +237,15 @@ const Contact = () => {
             </div>
           </div>
 
-          <div ref={formCardRef} className="h-full" style={{ opacity: 0 }}>
+          <div ref={formCardRef} className="h-full" style={motionInitialStyle()}>
             <TiltCard className="h-full">
               <div className="glass-card glass-hover rounded-2xl overflow-hidden flex flex-col h-full border border-white/10 transition-all duration-500 group relative">
                 <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
                 <form ref={formRef} onSubmit={handleSubmit} className="p-8 space-y-6 flex-1 flex flex-col relative z-10" style={{ transform: 'translateZ(20px)' }}>
                   <div className="space-y-6 flex-1">
-                    <div className="form-field" style={{ opacity: 0 }}>
-                      <label htmlFor="name" className="text-foreground/80 block mb-2 font-display text-[13px] tracking-wide font-medium">
+                    <div className="form-field" style={motionInitialStyle()}>
+                      <label htmlFor="name" className="text-foreground/85 block mb-2 font-body text-xs tracking-wide font-medium">
                         Name
                       </label>
                       <input
@@ -256,11 +256,11 @@ const Contact = () => {
                         value={form.name}
                         onChange={handleChange}
                         placeholder="Your name"
-                        className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 font-body text-sm text-foreground focus:outline-none focus:border-primary/60 focus:ring-2 focus:ring-primary/20 placeholder:text-foreground/30 transition-all shadow-inner"
+                        className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 font-body text-sm text-foreground focus:outline-none focus:border-primary/60 focus:ring-2 focus:ring-primary/20 placeholder:text-muted-foreground/60 transition-all shadow-inner"
                       />
                     </div>
-                    <div className="form-field" style={{ opacity: 0 }}>
-                      <label htmlFor="email" className="text-foreground/80 block mb-2 font-display text-[13px] tracking-wide font-medium">
+                    <div className="form-field" style={motionInitialStyle()}>
+                      <label htmlFor="email" className="text-foreground/85 block mb-2 font-body text-xs tracking-wide font-medium">
                         Email
                       </label>
                       <input
@@ -271,11 +271,11 @@ const Contact = () => {
                         value={form.email}
                         onChange={handleChange}
                         placeholder="your.email@example.com"
-                        className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 font-body text-sm text-foreground focus:outline-none focus:border-primary/60 focus:ring-2 focus:ring-primary/20 placeholder:text-foreground/30 transition-all shadow-inner"
+                        className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 font-body text-sm text-foreground focus:outline-none focus:border-primary/60 focus:ring-2 focus:ring-primary/20 placeholder:text-muted-foreground/60 transition-all shadow-inner"
                       />
                     </div>
-                    <div className="form-field flex-1 flex flex-col" style={{ opacity: 0 }}>
-                      <label htmlFor="message" className="text-foreground/80 block mb-2 font-display text-[13px] tracking-wide font-medium">
+                    <div className="form-field flex-1 flex flex-col" style={motionInitialStyle()}>
+                      <label htmlFor="message" className="text-foreground/85 block mb-2 font-body text-xs tracking-wide font-medium">
                         Message
                       </label>
                       <textarea
@@ -286,7 +286,7 @@ const Contact = () => {
                         value={form.message}
                         onChange={handleChange}
                         placeholder="Your message..."
-                        className="w-full flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 font-body text-sm text-foreground focus:outline-none focus:border-primary/60 focus:ring-2 focus:ring-primary/20 placeholder:text-foreground/30 resize-none transition-all shadow-inner"
+                        className="w-full flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 font-body text-sm text-foreground focus:outline-none focus:border-primary/60 focus:ring-2 focus:ring-primary/20 placeholder:text-muted-foreground/60 resize-none transition-all shadow-inner"
                       ></textarea>
                     </div>
                   </div>
@@ -295,7 +295,7 @@ const Contact = () => {
                     type="submit"
                     disabled={loading}
                     className="submit-btn btn-primary w-full !py-3.5 group/btn"
-                    style={{ opacity: 0 }}
+                    style={motionInitialStyle()}
                   >
                     {loading ? (
                       <Loader2 className="animate-spin" size={18} />
@@ -310,14 +310,6 @@ const Contact = () => {
           </div>
         </div>
       </div>
-      <Toaster position="bottom-right" toastOptions={{
-        style: {
-          background: 'hsl(var(--card))',
-          color: 'hsl(var(--foreground))',
-          border: '1px solid hsl(var(--border))',
-          fontFamily: 'var(--font-display), sans-serif'
-        }
-      }} />
     </section>
   );
 };

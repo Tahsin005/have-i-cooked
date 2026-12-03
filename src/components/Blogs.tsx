@@ -3,7 +3,7 @@ import { TiltCard } from "./TiltCard";
 import { useState, useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { prefersReducedMotion } from "@/hooks/useGSAP";
+import { prefersReducedMotion, motionInitialStyle } from "@/hooks/useGSAP";
 import SectionHeader from "./SectionHeader";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -169,14 +169,14 @@ const Blogs = () => {
 
         {error && (
           <div className="flex flex-col items-center justify-center py-24 gap-4">
-            <p className="font-display text-foreground/40 text-sm tracking-wide">Could not load posts. Please try again later.</p>
+            <p className="font-body text-muted-foreground text-sm">Could not load posts. Please try again later.</p>
           </div>
         )}
 
         {!loading && !error && (
           <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
             {posts.map((post, index) => (
-              <div key={post.slug} className="blog-card" style={{ opacity: 0 }}>
+              <div key={post.slug} className="blog-card" style={motionInitialStyle()}>
                 <TiltCard className="h-full">
                   <a
                     href={`${POST_BASE_URL}/${post.slug}`}
@@ -189,27 +189,27 @@ const Blogs = () => {
                         <div className="card-icon-box">
                           <PenTool size={20} />
                         </div>
-                        <ExternalLink size={18} className="text-foreground/30 group-hover:text-primary transition-colors flex-shrink-0" />
+                        <ExternalLink size={18} className="text-muted-foreground group-hover:text-primary transition-colors flex-shrink-0" />
                       </div>
-                      <h3 className="font-display text-[20px] font-semibold tracking-tight text-foreground/90 group-hover:text-foreground transition-colors mb-3">
+                      <h3 className="card-title text-foreground/95 group-hover:text-foreground transition-colors mb-3">
                         {cleanTitle(post.title)}
                       </h3>
-                      <p className="font-body text-[14px] text-muted-foreground leading-relaxed mb-8 group-hover:text-foreground/80 transition-colors line-clamp-3">
+                      <p className="font-body text-sm text-muted-foreground leading-relaxed mb-8 group-hover:text-foreground/85 transition-colors line-clamp-3">
                         {post.excerpt}
                       </p>
                     </div>
 
-                    <div className="flex items-center gap-3 text-[12px] font-display text-foreground/70 mt-auto z-10 relative flex-wrap" style={{ transform: "translateZ(30px)" }}>
+                    <div className="flex items-center gap-3 text-xs font-mono text-muted-foreground mt-auto z-10 relative flex-wrap" style={{ transform: "translateZ(30px)" }}>
                       <span className="tech-tag">
                         Article
                       </span>
-                      <span className="text-foreground/30">•</span>
-                      <span className="flex items-center gap-1.5 text-foreground/50">
+                      <span className="text-white/25">•</span>
+                      <span className="flex items-center gap-1.5">
                         <Clock size={12} />
                         {post.readingTime} min read
                       </span>
-                      <span className="text-foreground/30">•</span>
-                      <span className="tracking-wide text-foreground/50">{formatDate(post.createdAt)}</span>
+                      <span className="text-white/25">•</span>
+                      <span>{formatDate(post.createdAt)}</span>
                     </div>
                   </a>
                 </TiltCard>
@@ -218,7 +218,7 @@ const Blogs = () => {
           </div>
         )}
 
-        <div ref={ctaRef} className="flex justify-center" style={{ opacity: 0 }}>
+        <div ref={ctaRef} className="flex justify-center" style={motionInitialStyle()}>
           <a
             href="https://purpleonion.vercel.app/"
             target="_blank"

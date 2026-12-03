@@ -3,7 +3,7 @@ import { TiltCard } from "./TiltCard";
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { prefersReducedMotion } from '@/hooks/useGSAP';
+import { prefersReducedMotion, motionInitialStyle } from '@/hooks/useGSAP';
 import SectionHeader from './SectionHeader';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -111,14 +111,14 @@ const About = () => {
         />
 
         <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div className="about-card col-span-1 md:col-span-2" style={{ opacity: 0 }}>
+          <div className="about-card col-span-1 md:col-span-2" style={motionInitialStyle()}>
             <TiltCard className="h-full">
               <div className="glass-card glass-shimmer glass-hover p-8 relative group rounded-2xl h-full overflow-hidden">
                 <div className="mb-6 flex items-center gap-4">
                   <div className="card-icon-box">
                     <Briefcase size={22} strokeWidth={1.8} />
                   </div>
-                  <h3 className="font-display text-[22px] font-semibold tracking-tight text-foreground/90">Who is MD. Tahsin Ferdous?</h3>
+                  <h3 className="card-title text-foreground/95">Who is MD. Tahsin Ferdous?</h3>
                 </div>
                 <div className="font-body text-[15px] font-normal leading-[1.8] text-muted-foreground space-y-4">
                   <p>
@@ -126,28 +126,28 @@ const About = () => {
                     I thrive on problem-solving and am constantly learning new things to improve my craft.
                   </p>
                   <p>
-                    My journey involves working with modern tech stacks, from building robust backends with <span className="text-foreground/90 font-medium">JavaScript, Golang & Python</span> to creating dynamic frontends with <span className="text-foreground/90 font-medium">React, Next.js & Tailwind</span>.
+                    My journey involves working with modern tech stacks, from building robust backends with <span className="text-foreground/90 font-medium">JavaScript, Golang & Python</span> to creating dynamic frontends with <span className="text-foreground/90 font-medium">React, Next.js & Tailwind CSS</span>.
                   </p>
                 </div>
               </div>
             </TiltCard>
           </div>
 
-          <div className="about-card" style={{ opacity: 0 }}>
+          <div className="about-card" style={motionInitialStyle()}>
             <TiltCard className="h-full">
               <div className="glass-card glass-shimmer glass-hover p-8 relative group rounded-2xl h-full overflow-hidden">
                 <div className="mb-6">
                   <div className="card-icon-box mb-4">
                     <Code size={20} strokeWidth={1.8} />
                   </div>
-                  <h3 className="font-display text-[20px] font-semibold tracking-tight text-foreground/90">Affpilot</h3>
-                  <p className="font-display text-[12px] font-medium text-foreground/40 mt-1">Apr 2025 — Feb 2026</p>
+                  <h3 className="card-title text-foreground/95">Affpilot</h3>
+                  <p className="font-mono text-xs text-muted-foreground mt-1">Apr 2025 — Feb 2026</p>
                 </div>
-                <p className="font-body text-[14px] text-muted-foreground mb-6">
+                <p className="font-body text-sm text-muted-foreground mb-6">
                   Jr. Software Engineer
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  {["Python", "Django", "Golang", "Reactjs", "PostgreSQL", "Docker", "Redis"].map(tech => (
+                  {["Python", "Django", "Go", "React", "PostgreSQL", "Docker", "Redis"].map(tech => (
                     <span key={tech} className="tech-tag">
                       {tech}
                     </span>
@@ -157,17 +157,17 @@ const About = () => {
             </TiltCard>
           </div>
 
-          <div className="about-card" style={{ opacity: 0 }}>
+          <div className="about-card" style={motionInitialStyle()}>
             <TiltCard className="h-full">
               <div className="glass-card glass-shimmer glass-hover p-8 relative group rounded-2xl h-full overflow-hidden">
                 <div className="mb-6">
                   <div className="card-icon-box mb-4">
                     <GraduationCap size={20} strokeWidth={1.8} />
                   </div>
-                  <h3 className="font-display text-[20px] font-semibold tracking-tight text-foreground/90">Lexaeon</h3>
-                  <p className="font-display text-[12px] font-medium text-foreground/40 mt-1">Oct 2024 — Nov 2024</p>
+                  <h3 className="card-title text-foreground/95">Lexaeon</h3>
+                  <p className="font-mono text-xs text-muted-foreground mt-1">Oct 2024 — Nov 2024</p>
                 </div>
-                <p className="font-body text-[14px] text-muted-foreground mb-6">
+                <p className="font-body text-sm text-muted-foreground mb-6">
                   Python Developer Intern
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -181,16 +181,16 @@ const About = () => {
             </TiltCard>
           </div>
 
-          <div className="about-card" style={{ opacity: 0 }}>
+          <div className="about-card" style={motionInitialStyle()}>
             <TiltCard className="h-full">
               <div className="glass-card glass-shimmer glass-hover p-8 relative group rounded-2xl h-full overflow-hidden">
                 <div className="mb-6">
                   <div className="card-icon-box mb-4">
                     <Gamepad2 size={20} strokeWidth={1.8} />
                   </div>
-                  <h3 className="font-display text-[20px] font-semibold tracking-tight text-foreground/90">Interests</h3>
+                  <h3 className="card-title text-foreground/95">Interests</h3>
                 </div>
-                <ul className="space-y-4 font-body text-[14px]">
+                <ul className="space-y-4 font-body text-sm">
                   <li className="flex items-center text-muted-foreground group-hover:text-foreground/90 transition-colors">
                     <Cube className="mr-3 text-primary" size={17} />
                     Speedcubing
@@ -208,7 +208,7 @@ const About = () => {
             </TiltCard>
           </div>
 
-          <div ref={resumeRef} className="about-card col-span-1 md:col-span-2 lg:col-span-1" style={{ opacity: 0 }}>
+          <div ref={resumeRef} className="about-card col-span-1 md:col-span-2 lg:col-span-1" style={motionInitialStyle()}>
             <TiltCard className="h-full">
               <div className="glass-card glass-shimmer p-8 relative group flex flex-col justify-between rounded-2xl h-full overflow-hidden border-primary/30 bg-gradient-to-br from-primary/5 to-transparent hover:border-primary/50 hover:from-primary/10 hover:-translate-y-1.5 transition-all duration-500 ease-out shadow-[0_0_30px_hsl(var(--primary)/0.05)] hover:shadow-[0_16px_48px_rgba(0,0,0,0.55),0_0_40px_hsl(var(--primary)/0.15)]">
                 <div className="resume-glow absolute inset-0 bg-primary/5 opacity-0 transition-opacity duration-500 blur-xl"></div>
@@ -216,8 +216,8 @@ const About = () => {
                   <div className="card-icon-box mb-4">
                     <FileText size={20} strokeWidth={1.8} />
                   </div>
-                  <h3 className="font-display text-[20px] font-semibold tracking-tight text-foreground/90 mb-3 group-hover:text-primary transition-colors duration-300">Resume</h3>
-                  <p className="font-body text-muted-foreground text-[14px] leading-relaxed">
+                  <h3 className="card-title text-foreground/95 mb-3 group-hover:text-primary transition-colors duration-300">Resume</h3>
+                  <p className="font-body text-muted-foreground text-sm leading-relaxed">
                     Check out my full resume for more details on my projects, achievements, and technical experience.
                   </p>
                 </div>

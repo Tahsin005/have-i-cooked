@@ -15,13 +15,18 @@ import Chatbot from "@/components/Chatbot";
 import CustomCursor from "@/components/CustomCursor";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { prefersReducedMotion } from "@/hooks/useGSAP";
+import { prefersReducedMotion, motionInitialStyle } from "@/hooks/useGSAP";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const SPLASH_SESSION_KEY = "mtf_splash_shown";
+
 const Index = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [showSplash, setShowSplash] = useState(true);
+  const [showSplash, setShowSplash] = useState(() => {
+    if (typeof window === "undefined") return true;
+    return !sessionStorage.getItem(SPLASH_SESSION_KEY);
+  });
   const [splashExiting, setSplashExiting] = useState(false);
   const splashRef = useRef<HTMLDivElement>(null);
   const splashLogoRef = useRef<HTMLImageElement>(null);
@@ -32,8 +37,9 @@ const Index = () => {
     if (!showSplash || !splashRef.current || !splashLogoRef.current) return;
 
     if (prefersReducedMotion()) {
-      const timer = setTimeout(() => setShowSplash(false), 1500);
-      return () => clearTimeout(timer);
+      sessionStorage.setItem(SPLASH_SESSION_KEY, "1");
+      setShowSplash(false);
+      return;
     }
 
     const ctx = gsap.context(() => {
@@ -43,7 +49,10 @@ const Index = () => {
 
           // Exit animation: curtain wipe
           const exitTl = gsap.timeline({
-            onComplete: () => setShowSplash(false),
+            onComplete: () => {
+              sessionStorage.setItem(SPLASH_SESSION_KEY, "1");
+              setShowSplash(false);
+            },
           });
 
           exitTl
@@ -175,10 +184,10 @@ const Index = () => {
       </main>
       <footer ref={footerRef} className="pt-14 pb-44 relative z-10 border-t border-white/5">
         <div className="max-w-4xl mx-auto px-8 text-center space-y-3">
-          <p className="font-display text-[14px] text-foreground/50 tracking-wide" style={{ opacity: 0 }}>
-            Designed & built by <span className="text-foreground/80 font-medium">MD. Tahsin Ferdous</span>
+          <p className="font-body text-sm text-muted-foreground" style={motionInitialStyle()}>
+            Designed & built by <span className="text-foreground/90 font-medium">MD. Tahsin Ferdous</span>
           </p>
-          <p className="font-display text-[12px] text-foreground/30 tracking-widest uppercase" style={{ opacity: 0 }}>
+          <p className="font-mono text-xs text-muted-foreground/75 tracking-widest uppercase" style={motionInitialStyle()}>
             © {new Date().getFullYear()} · All rights reserved
           </p>
         </div>

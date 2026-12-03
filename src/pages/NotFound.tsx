@@ -44,10 +44,10 @@ const NotFound = () => {
 
         <Link 
           to="/" 
-          className="group relative inline-flex h-12 items-center justify-center overflow-hidden rounded-full bg-primary/10 px-8 font-medium text-primary border border-primary/20 transition-all hover:bg-primary hover:text-primary-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background glass-hover"
+          className="btn-primary group !px-8 !py-3"
         >
-          <span className="mr-2 transition-transform group-hover:-translate-x-1">&larr;</span> 
-          Return Home
+          <span className="transition-transform group-hover:-translate-x-1">&larr;</span> 
+          <span>Return Home</span>
         </Link>
       </div>
     </div>

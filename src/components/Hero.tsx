@@ -8,7 +8,7 @@ import LanyardInteractiveHint from '@/components/LanyardInteractiveHint';
 import { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { prefersReducedMotion } from '@/hooks/useGSAP';
+import { prefersReducedMotion, motionInitialStyle } from '@/hooks/useGSAP';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -276,17 +276,17 @@ const Hero = () => {
                                 ref={nameRef}
                                 className="font-display text-[clamp(60px,10vw,120px)] font-bold tracking-tighter leading-[0.9] mb-4"
                             >
-                                <span className="hero-firstname block -mb-2 md:-mb-4 text-foreground/90 will-change-transform" style={{ opacity: 0 }}>
+                                <span className="hero-firstname block -mb-2 md:-mb-4 text-foreground/95 will-change-transform" style={motionInitialStyle()}>
                                     Tahsin
                                 </span>
-                                <span className="hero-lastname block bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/40 will-change-transform" style={{ opacity: 0 }}>
+                                <span className="hero-lastname block bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/50 will-change-transform" style={motionInitialStyle()}>
                                     Ferdous
                                 </span>
                             </h1>
                             <div
                                 ref={subtitleRef}
-                                className="font-display text-[18px] md:text-[22px] font-medium text-foreground/80 mb-8 flex items-center gap-3"
-                                style={{ opacity: 0 }}
+                                className="font-display text-lg md:text-[22px] font-medium text-foreground/85 mb-8 flex items-center gap-3"
+                                style={motionInitialStyle()}
                             >
                                 <TypedSubtitle />
                             </div>
@@ -295,7 +295,7 @@ const Hero = () => {
                             <a
                                 href="#projects"
                                 className="btn-primary"
-                                style={{ opacity: 0 }}
+                                style={motionInitialStyle()}
                             >
                                 <span>View Projects</span>
                                 <ArrowRight size={16} />
@@ -303,7 +303,7 @@ const Hero = () => {
                             <a
                                 href="#contact"
                                 className="btn-secondary"
-                                style={{ opacity: 0 }}
+                                style={motionInitialStyle()}
                             >
                                 <span>Let's Talk</span>
                             </a>
@@ -314,35 +314,35 @@ const Hero = () => {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors group/link"
-                                style={{ opacity: 0 }}
+                                style={motionInitialStyle()}
                             >
                                 <Github size={18} className="group-hover:scale-110 transition-transform" />
-                                <span className="text-sm">GitHub</span>
+                                <span className="font-body text-sm">GitHub</span>
                             </a>
                             <a
                                 href="https://www.linkedin.com/in/md-tahsin-ferdous/"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors group/link"
-                                style={{ opacity: 0 }}
+                                style={motionInitialStyle()}
                             >
                                 <Linkedin size={18} className="group-hover:scale-110 transition-transform" />
-                                <span className="text-sm">LinkedIn</span>
+                                <span className="font-body text-sm">LinkedIn</span>
                             </a>
                             <a
                                 href="mailto:tahsin.ferdous3546@gmail.com"
                                 className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors group/link"
-                                style={{ opacity: 0 }}
+                                style={motionInitialStyle()}
                             >
                                 <Mail size={18} className="group-hover:scale-110 transition-transform" />
-                                <span className="text-sm">Email</span>
+                                <span className="font-body text-sm">Email</span>
                             </a>
                         </div>
 
                         <div
                             ref={statusRef}
                             className="mt-6 pt-6 border-t border-border/40"
-                            style={{ opacity: 0 }}
+                            style={motionInitialStyle()}
                         >
                             <div className="flex flex-wrap gap-x-12 gap-y-6 items-center">
                                 <div className="flex items-center gap-3 group/status">
@@ -350,8 +350,8 @@ const Hero = () => {
                                         <MapPin size={16} className="text-primary" />
                                     </div>
                                     <div className="flex flex-col">
-                                        <span className="text-[10px] uppercase tracking-[0.1em] font-bold opacity-40">Location</span>
-                                        <span className="text-sm font-medium">Dhaka, Bangladesh</span>
+                                        <span className="eyebrow-label text-muted-foreground">Location</span>
+                                        <span className="font-body text-sm font-medium text-foreground">Dhaka, Bangladesh</span>
                                     </div>
                                 </div>
                                 <div className="flex items-center gap-3 group/status">
@@ -359,8 +359,8 @@ const Hero = () => {
                                         <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
                                     </div>
                                     <div className="flex flex-col">
-                                        <span className="text-[10px] uppercase tracking-[0.1em] font-bold opacity-40 text-emerald-400/70">Availability</span>
-                                        <span className="text-sm font-medium text-emerald-400">Available for innovative projects</span>
+                                        <span className="eyebrow-label text-emerald-400/80">Availability</span>
+                                        <span className="font-body text-sm font-medium text-emerald-400">Available for innovative projects</span>
                                     </div>
                                 </div>
                             </div>
@@ -370,27 +370,27 @@ const Hero = () => {
                         <div
                             ref={mobileCardRef}
                             className="min-[1250px]:hidden glass-panel glass-hover p-8 md:p-10 flex flex-col items-center justify-center text-center rounded-2xl group relative"
-                            style={{ opacity: 0 }}
+                            style={motionInitialStyle()}
                         >
                             <div className="mb-6 relative">
                                 <div className="absolute -inset-10 bg-primary/10 blur-[80px] rounded-full opacity-50 group-hover:opacity-80 transition-opacity duration-700 pointer-events-none"></div>
                                 <div className="absolute -inset-4 bg-accent-2/5 blur-[40px] rounded-full opacity-30 group-hover:opacity-60 transition-opacity duration-700 delay-100 pointer-events-none"></div>
 
-                                <div ref={badge1Ref} className="absolute -top-4 -right-4 md:-right-8 z-20" style={{ opacity: 0 }}>
+                                <div ref={badge1Ref} className="absolute -top-4 -right-4 md:-right-8 z-20" style={motionInitialStyle()}>
                                     <div className="glass-card px-4 py-2 rounded-full flex items-center gap-2 text-[12px] font-display font-medium tracking-wide border-white/10 shadow-xl scale-90 md:scale-100 text-foreground/90 animate-float">
                                         <Code size={14} className="text-foreground/70" />
                                         Full Stack
                                     </div>
                                 </div>
 
-                                <div ref={badge2Ref} className="absolute top-1/2 -left-4 md:-left-12 -translate-y-1/2 z-20" style={{ opacity: 0 }}>
+                                <div ref={badge2Ref} className="absolute top-1/2 -left-4 md:-left-12 -translate-y-1/2 z-20" style={motionInitialStyle()}>
                                     <div className="glass-card px-4 py-2 rounded-full flex items-center gap-2 text-[12px] font-display font-medium tracking-wide border-white/10 shadow-xl scale-90 md:scale-100 text-foreground/90 animate-float delay-500">
                                         <Sparkles size={14} className="text-foreground/70" />
                                         Problem Solver
                                     </div>
                                 </div>
 
-                                <div ref={badge3Ref} className="absolute -bottom-4 -right-4 md:-right-10 z-20" style={{ opacity: 0 }}>
+                                <div ref={badge3Ref} className="absolute -bottom-4 -right-4 md:-right-10 z-20" style={motionInitialStyle()}>
                                     <div className="glass-card px-4 py-2 rounded-full flex items-center gap-2 text-[12px] font-display font-medium tracking-wide border-white/10 shadow-xl scale-90 md:scale-100 text-foreground/90 animate-float delay-300">
                                         <Cpu size={14} className="text-foreground/70" />
                                         Architecture
@@ -407,7 +407,7 @@ const Hero = () => {
                                 </div>
                             </div>
                             <span
-                                className="inline-flex items-center px-4 py-2 rounded-full text-[11px] font-display uppercase tracking-[0.3em] bg-secondary/80 text-primary border border-border/70 mt-4"
+                                className="inline-flex items-center px-4 py-2 rounded-full eyebrow-label tracking-[0.25em] bg-secondary/80 text-primary border border-border/70 mt-4"
                             >
                                 Am i the GOAT?
                             </span>
@@ -416,7 +416,7 @@ const Hero = () => {
                         <div
                             ref={photoCardRef}
                             className="hidden min-[1250px]:flex flex-col items-center justify-center text-center relative py-4"
-                            style={{ opacity: 0 }}
+                            style={motionInitialStyle()}
                         >
                             <div className="relative w-full flex items-center justify-center min-h-[420px] md:min-h-[460px]">
                                 <div className="absolute -inset-10 bg-primary/10 blur-[80px] rounded-full opacity-50 group-hover:opacity-80 transition-opacity duration-700 pointer-events-none"></div>
@@ -439,8 +439,8 @@ const Hero = () => {
 
                             <span
                                 ref={taglineRef}
-                                className="inline-flex items-center px-4 py-2 rounded-full text-[11px] font-display tracking-[0.3em] bg-secondary/80 text-primary border border-border/70 mt-2 relative z-20"
-                                style={{ opacity: 0 }}
+                                className="inline-flex items-center px-4 py-2 rounded-full eyebrow-label tracking-[0.25em] bg-secondary/80 text-primary border border-border/70 mt-2 relative z-20"
+                                style={motionInitialStyle()}
                             >
                                 Am i the GOAT?
                             </span>
@@ -449,7 +449,7 @@ const Hero = () => {
                         <div
                             ref={descCardRef}
                             className="glass-card glass-hover p-6 md:p-8 flex flex-col justify-between rounded-2xl"
-                            style={{ opacity: 0 }}
+                            style={motionInitialStyle()}
                         >
                             <p className="font-body text-[15px] font-normal leading-[1.7] text-muted-foreground mb-6">
                                 Building scalable backend systems and crafting beautiful, accessible user experiences. Focused on{' '}
@@ -461,7 +461,7 @@ const Hero = () => {
                                 href="#about"
                                 className="inline-flex items-center gap-2 text-primary hover:gap-3 transition-all group"
                             >
-                                <span className="text-sm font-medium">Read more about me</span>
+                                <span className="font-display text-sm font-medium">Read more about me</span>
                                 <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
                             </a>
                         </div>

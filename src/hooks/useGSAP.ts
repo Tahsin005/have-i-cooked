@@ -1,4 +1,4 @@
-import { useRef, useEffect, useCallback } from 'react';
+import { useRef, useEffect, useCallback, type CSSProperties } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -11,6 +11,16 @@ gsap.registerPlugin(ScrollTrigger);
 export const prefersReducedMotion = (): boolean => {
   if (typeof window === 'undefined') return false;
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+};
+
+/**
+ * Returns initial inline styles for GSAP-revealed elements, or undefined when
+ * reduced motion is preferred so elements remain immediately visible.
+ */
+export const motionInitialStyle = (
+  style: CSSProperties = { opacity: 0 }
+): CSSProperties | undefined => {
+  return prefersReducedMotion() ? undefined : style;
 };
 
 /**

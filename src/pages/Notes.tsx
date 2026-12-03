@@ -132,21 +132,11 @@ const Notes = () => {
                   className="h-6 w-auto object-contain brightness-110"
                 />
               </div>
-              <div className="hidden sm:flex flex-col">
-                <span className="font-display font-semibold text-sm tracking-wide text-foreground group-hover:text-primary transition-colors">
-                  Tahsin Ferdous
-                </span>
-                <span className="text-[11px] font-mono text-muted-foreground">
-                  Portfolio / Notes
-                </span>
-              </div>
             </Link>
-
-            <span className="hidden sm:inline-block text-white/20 font-light">/</span>
 
             <div className="hidden md:flex items-center gap-2">
               <span className="px-2.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-mono border border-primary/20">
-                /notes
+                Notes
               </span>
               <span className="text-xs text-muted-foreground font-display">
                 {NOTES_DATA.length} PDFs Available
@@ -157,7 +147,7 @@ const Notes = () => {
           <div className="flex items-center gap-3">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium font-display text-muted-foreground hover:text-foreground bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-primary/30 transition-all duration-300"
+              className="btn-secondary !px-4 !py-2 !text-xs sm:!text-sm"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to Portfolio</span>
@@ -170,11 +160,6 @@ const Notes = () => {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-14 pb-32 relative z-10">
 
         <div className="relative mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-mono uppercase tracking-widest mb-4">
-            <Sparkles className="w-3.5 h-3.5 animate-pulse" />
-            <span>Technical Archive & Study Notes</span>
-          </div>
-
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight text-foreground max-w-3xl leading-[1.15]">
             Engineering Notes &{" "}
             <span className="bg-gradient-to-r from-primary via-purple-400 to-indigo-400 bg-clip-text text-transparent">
@@ -182,7 +167,7 @@ const Notes = () => {
             </span>
           </h1>
 
-          <p className="mt-4 text-base sm:text-lg text-muted-foreground max-w-2xl leading-relaxed">
+          <p className="mt-4 font-body text-base sm:text-lg text-muted-foreground max-w-2xl leading-relaxed">
             A curated library of technical whitepapers, system design blueprints, backend
             architecture guides, and computer science references served directly from the assets
             repository.
@@ -198,50 +183,8 @@ const Notes = () => {
                 <div className="text-lg sm:text-xl font-bold font-display text-foreground">
                   {NOTES_DATA.length}
                 </div>
-                <div className="text-[11px] text-muted-foreground font-mono uppercase tracking-wider">
+                <div className="text-[11px] text-muted-foreground font-mono tracking-wider">
                   Documents
-                </div>
-              </div>
-            </div>
-
-            <div className="glass-card p-4 rounded-xl border border-white/5 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-purple-500/10 border border-purple-500/20 flex items-center justify-center shrink-0">
-                <Layers className="w-5 h-5 text-purple-400" />
-              </div>
-              <div>
-                <div className="text-lg sm:text-xl font-bold font-display text-foreground">
-                  {CATEGORIES.length - 1}
-                </div>
-                <div className="text-[11px] text-muted-foreground font-mono uppercase tracking-wider">
-                  Topics
-                </div>
-              </div>
-            </div>
-
-            <div className="glass-card p-4 rounded-xl border border-white/5 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center shrink-0">
-                <HardDrive className="w-5 h-5 text-indigo-400" />
-              </div>
-              <div>
-                <div className="text-lg sm:text-xl font-bold font-display text-foreground">
-                  {totalFormattedSize}
-                </div>
-                <div className="text-[11px] text-muted-foreground font-mono uppercase tracking-wider">
-                  Repository Size
-                </div>
-              </div>
-            </div>
-
-            <div className="glass-card p-4 rounded-xl border border-white/5 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0">
-                <FolderArchive className="w-5 h-5 text-emerald-400" />
-              </div>
-              <div>
-                <div className="text-lg sm:text-xl font-bold font-display text-foreground">
-                  100% Free
-                </div>
-                <div className="text-[11px] text-muted-foreground font-mono uppercase tracking-wider">
-                  Read & Download
                 </div>
               </div>
             </div>
@@ -284,16 +227,16 @@ const Notes = () => {
                   onChange={(e) => setSortBy(e.target.value as SortOption)}
                   className="bg-transparent text-foreground font-medium focus:outline-none cursor-pointer"
                 >
-                  <option value="featured" className="bg-[#0f0c20] text-foreground">
+                  <option value="featured" className="bg-card text-foreground">
                     Featured First
                   </option>
-                  <option value="name-asc" className="bg-[#0f0c20] text-foreground">
+                  <option value="name-asc" className="bg-card text-foreground">
                     Name (A → Z)
                   </option>
-                  <option value="size-desc" className="bg-[#0f0c20] text-foreground">
+                  <option value="size-desc" className="bg-card text-foreground">
                     Size (Largest)
                   </option>
-                  <option value="size-asc" className="bg-[#0f0c20] text-foreground">
+                  <option value="size-asc" className="bg-card text-foreground">
                     Size (Smallest)
                   </option>
                 </select>
@@ -394,7 +337,7 @@ const Notes = () => {
                 setSearchQuery("");
                 setSelectedCategory("All");
               }}
-              className="px-4 py-2 rounded-full bg-primary text-primary-foreground text-xs font-display font-medium hover:bg-primary/90 transition-colors"
+              className="btn-primary !text-xs"
             >
               Reset Search & Filters
             </button>
@@ -427,7 +370,7 @@ const Notes = () => {
 
 
                   {note.author && (
-                    <div className="flex items-center gap-2 text-xs text-muted-foreground mb-3 font-display">
+                    <div className="flex items-center gap-2 text-xs text-muted-foreground mb-3 font-body">
                       <BookOpen className="w-3.5 h-3.5 text-primary/70 shrink-0" />
                       <span className="truncate">{note.author}</span>
                       {note.readTimeEstimate && (
@@ -442,7 +385,7 @@ const Notes = () => {
                   )}
 
 
-                  <p className="text-xs text-muted-foreground leading-relaxed mb-4 line-clamp-3">
+                  <p className="font-body text-xs text-muted-foreground leading-relaxed mb-4 line-clamp-3">
                     {note.description}
                   </p>
 
@@ -488,7 +431,7 @@ const Notes = () => {
                   <div className="flex items-center gap-2 pt-2 border-t border-white/5">
                     <button
                       onClick={() => setPreviewPdf(note)}
-                      className="flex-1 inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-primary text-primary-foreground font-display text-xs font-semibold hover:bg-primary/90 transition-all shadow-md shadow-primary/25"
+                      className="btn-primary flex-1 !py-2 !px-3 !text-xs"
                     >
                       <Eye className="w-3.5 h-3.5" />
                       <span>Preview</span>
@@ -497,7 +440,7 @@ const Notes = () => {
                     <a
                       href={note.url}
                       download={note.filename}
-                      className="p-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 hover:border-primary/40 text-foreground transition-all"
+                      className="btn-icon"
                       title={`Download ${note.filename} (${note.sizeFormatted})`}
                     >
                       <Download className="w-4 h-4" />
@@ -507,7 +450,7 @@ const Notes = () => {
                       href={note.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 hover:border-primary/40 text-foreground transition-all"
+                      className="btn-icon"
                       title="Open PDF in new browser tab"
                     >
                       <ExternalLink className="w-4 h-4" />
@@ -609,11 +552,11 @@ const Notes = () => {
 
 
       <Dialog open={!!previewPdf} onOpenChange={(open) => !open && setPreviewPdf(null)}>
-        <DialogContent className="max-w-5xl w-[95vw] h-[90vh] p-0 bg-[#090714] border border-white/10 overflow-hidden flex flex-col rounded-2xl shadow-2xl">
+        <DialogContent className="max-w-5xl w-[95vw] h-[90vh] p-0 dialog-glass flex flex-col">
           {previewPdf && (
             <>
 
-              <div className="px-6 py-4 bg-[#090714] border-b border-white/10 flex flex-wrap items-center justify-between gap-4 shrink-0 pr-14">
+              <div className="px-6 py-4 bg-background/95 border-b border-white/10 flex flex-wrap items-center justify-between gap-4 shrink-0 pr-14">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 mb-1">
                     <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-primary/10 text-primary border border-primary/20">
@@ -635,7 +578,7 @@ const Notes = () => {
                   <a
                     href={previewPdf.url}
                     download={previewPdf.filename}
-                    className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-primary text-primary-foreground font-display text-xs font-semibold hover:bg-primary/90 transition-all shadow-md shadow-primary/20"
+                    className="btn-primary !px-4 !py-1.5 !text-xs"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>Download</span>
@@ -645,7 +588,7 @@ const Notes = () => {
                     href={previewPdf.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-foreground font-display text-xs font-medium transition-colors"
+                    className="btn-secondary !px-4 !py-1.5 !text-xs"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
                     <span className="hidden sm:inline">New Tab</span>
@@ -654,7 +597,7 @@ const Notes = () => {
               </div>
 
 
-              <div className="flex-1 w-full bg-[#05040a] relative overflow-hidden">
+              <div className="flex-1 w-full bg-background relative overflow-hidden">
                 <object
                   data={previewPdf.url}
                   type="application/pdf"
@@ -692,7 +635,7 @@ const Notes = () => {
               </div>
 
 
-              <div className="px-6 py-2.5 bg-[#090714] border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-muted-foreground shrink-0">
+              <div className="px-6 py-2.5 bg-background/95 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-muted-foreground shrink-0">
                 <span className="truncate">
                   {previewPdf.author ? `Source: ${previewPdf.author}` : "Engineering Archive"}
                 </span>
@@ -704,15 +647,11 @@ const Notes = () => {
       </Dialog>
 
 
-      <footer className="pt-12 pb-24 border-t border-white/5 relative z-10 text-center text-xs text-muted-foreground font-display">
+      <footer className="pt-12 pb-24 border-t border-white/5 relative z-10 text-center text-xs text-muted-foreground font-body">
         <div className="max-w-4xl mx-auto px-4 space-y-2">
           <p>
             Designed & built by{" "}
             <span className="text-foreground/90 font-medium">MD. Tahsin Ferdous</span>
-          </p>
-          <p className="text-[11px] font-mono opacity-60">
-            PDFs served from <span className="text-primary font-mono">src/assets/pdfs</span> · ©{" "}
-            {new Date().getFullYear()}
           </p>
         </div>
       </footer>

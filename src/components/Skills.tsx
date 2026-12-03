@@ -3,7 +3,7 @@ import { Code2, Server, Layout, Database, Wrench } from "lucide-react";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { prefersReducedMotion } from "@/hooks/useGSAP";
+import { prefersReducedMotion, motionInitialStyle } from "@/hooks/useGSAP";
 import SectionHeader from "./SectionHeader";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -16,7 +16,7 @@ const Skills = () => {
     {
       title: "Languages",
       icon: <Code2 className="text-foreground/60" size={24} />,
-      skills: ["Python", "JavaScript", "GoLang", "C++", "Java", "C", "TypeScript"],
+      skills: ["Python", "JavaScript", "Go", "C++", "Java", "C", "TypeScript"],
     },
     {
       title: "Backend",
@@ -155,20 +155,20 @@ const Skills = () => {
 
         <div ref={categoriesGridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
           {categories.map((category, index) => (
-            <div key={index} className="skill-category-card" style={{ opacity: 0 }}>
+            <div key={index} className="skill-category-card" style={motionInitialStyle()}>
               <div className="glass-card glass-shimmer glass-hover p-6 rounded-2xl h-full">
                 <div className="flex items-center mb-6">
                   <div className="card-icon-box mr-4">
                     {category.icon}
                   </div>
-                  <h3 className="text-[18px] font-display font-semibold tracking-tight text-foreground/90">{category.title}</h3>
+                  <h3 className="card-title text-foreground/95">{category.title}</h3>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {category.skills.map((skill) => (
                     <span
                       key={skill}
                       className="skill-tag tech-tag"
-                      style={{ opacity: 0, transform: 'scale(0)' }}
+                      style={motionInitialStyle({ opacity: 0, transform: 'scale(0)' })}
                     >
                       {skill}
                     </span>
@@ -179,10 +179,10 @@ const Skills = () => {
           ))}
         </div>
 
-        <div ref={calendarRef} style={{ opacity: 0 }}>
+        <div ref={calendarRef} style={motionInitialStyle()}>
           <div className="glass-card glass-shimmer p-8 md:p-12 rounded-2xl relative overflow-hidden">
-            <h3 className="text-[22px] font-display font-semibold mb-8 text-center tracking-tight text-foreground/80">
-              GitHub <span className="text-foreground/90">Contributions</span>
+            <h3 className="card-title md:text-[22px] mb-8 text-center text-foreground/90">
+              GitHub <span className="text-primary">Contributions</span>
             </h3>
             <div className="flex justify-center overflow-x-auto pb-4 relative z-10">
               <GitHubCalendar
@@ -192,7 +192,7 @@ const Skills = () => {
                 blockSize={14}
                 blockMargin={5}
                 theme={{
-                  dark: ["#161B22", "#0e4429", "#006d32", "#26a641", "#39d353"],
+                  dark: ["#16132b", "#3b1d6a", "#5b21b6", "#7c3aed", "#a855f7"],
                 }}
               />
             </div>

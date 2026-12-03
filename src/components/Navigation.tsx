@@ -1,8 +1,9 @@
 import { useState, useEffect, useRef } from "react";
-import { Home, User, Code, FolderGit2, GraduationCap, Trophy, BookOpen, Mail, Menu, X } from "lucide-react";
+import { User, Code, FolderGit2, GraduationCap, Trophy, BookOpen, Mail, FileText, Menu, X } from "lucide-react";
+import { Link } from "react-router-dom";
 import tahsinLogo from '@/assets/tahsin-logo.png';
 import gsap from 'gsap';
-import { prefersReducedMotion } from '@/hooks/useGSAP';
+import { prefersReducedMotion, motionInitialStyle } from '@/hooks/useGSAP';
 
 type NavigationProps = {
   isMenuOpen: boolean;
@@ -101,13 +102,13 @@ const Navigation = ({ isMenuOpen, setIsMenuOpen }: NavigationProps) => {
       <nav className={`fixed bottom-8 left-1/2 -translate-x-1/2 z-50 transition-all duration-500 hidden md:block ${scrolled ? 'opacity-100 translate-y-0' : 'opacity-100'}`}>
         <div
           ref={dockRef}
-          className="glass-card px-4 py-3 rounded-full flex items-center gap-2 border border-primary/20 hover:border-primary/50 transition-colors shadow-2xl backdrop-blur-2xl bg-background/60"
-          style={{ opacity: 0 }}
+          className="glass-card px-4 py-3 rounded-full flex items-center gap-2 border border-primary/20 hover:border-primary/50 transition-colors shadow-2xl backdrop-blur-2xl bg-background/70"
+          style={motionInitialStyle()}
         >
           <div
             className="dock-icon cursor-pointer group flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 hover:bg-primary/20 transition-all hover:-translate-y-2 duration-300"
             onClick={() => scrollToSection("hero")}
-            style={{ opacity: 0 }}
+            style={motionInitialStyle()}
           >
             <img src={tahsinLogo} alt="MTF" className="h-6 w-auto object-contain brightness-110 group-hover:scale-110 transition-transform" />
           </div>
@@ -121,7 +122,7 @@ const Navigation = ({ isMenuOpen, setIsMenuOpen }: NavigationProps) => {
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
                 className="dock-icon group relative flex flex-col items-center justify-center w-12 h-12 rounded-2xl hover:bg-white/5 transition-all hover:-translate-y-3 hover:scale-110 duration-300"
-                style={{ opacity: 0 }}
+                style={motionInitialStyle()}
               >
                 <Icon className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
                 <span className="absolute -top-12 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all bg-popover text-popover-foreground text-[10px] py-1 px-3 rounded-full font-display tracking-widest pointer-events-none border border-border whitespace-nowrap shadow-xl">
@@ -131,6 +132,20 @@ const Navigation = ({ isMenuOpen, setIsMenuOpen }: NavigationProps) => {
               </button>
             )
           })}
+
+          <div className="w-px h-8 bg-border/50 mx-1" />
+
+          <Link
+            to="/notes"
+            className="dock-icon group relative flex flex-col items-center justify-center w-12 h-12 rounded-2xl hover:bg-white/5 transition-all hover:-translate-y-3 hover:scale-110 duration-300"
+            style={motionInitialStyle()}
+          >
+            <FileText className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+            <span className="absolute -top-12 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all bg-popover text-popover-foreground text-[10px] py-1 px-3 rounded-full font-display tracking-widest pointer-events-none border border-border whitespace-nowrap shadow-xl">
+              NOTES
+            </span>
+            <div className="absolute -bottom-2 w-1 h-1 rounded-full bg-primary opacity-0 group-hover:opacity-100 transition-opacity" />
+          </Link>
         </div>
       </nav>
 
@@ -171,6 +186,14 @@ const Navigation = ({ isMenuOpen, setIsMenuOpen }: NavigationProps) => {
                 </button>
               )
             })}
+            <Link
+              to="/notes"
+              onClick={() => setIsMenuOpen(false)}
+              className="w-full flex items-center gap-4 text-left font-display text-[13px] font-medium tracking-[0.1em] text-foreground/90 hover:text-primary transition-colors uppercase py-4 px-4 rounded-xl hover:bg-white/5 border-t border-white/10 mt-2 pt-4"
+            >
+              <FileText className="w-5 h-5" />
+              NOTES LIBRARY
+            </Link>
           </div>
         </div>
       )}

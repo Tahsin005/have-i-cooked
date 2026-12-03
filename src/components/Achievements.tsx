@@ -15,7 +15,7 @@ import {
 import { TiltCard } from "./TiltCard";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { prefersReducedMotion } from "@/hooks/useGSAP";
+import { prefersReducedMotion, motionInitialStyle } from "@/hooks/useGSAP";
 import SectionHeader from "./SectionHeader";
 import {
   Dialog,
@@ -87,7 +87,7 @@ const Achievements = () => {
       },
     },
     {
-      title: "2000+ problem solved",
+      title: "2500+ problem solved",
       icon: <Target size={24} className="text-primary" />,
     },
     {
@@ -181,7 +181,7 @@ const Achievements = () => {
               className={`achievement-card h-full ${
                 index === 6 ? "md:col-span-2 lg:col-span-1 lg:col-start-2 max-w-md mx-auto w-full" : ""
               }`}
-              style={{ opacity: 0 }}
+              style={motionInitialStyle()}
             >
               <TiltCard className="h-full">
                 <div
@@ -201,7 +201,7 @@ const Achievements = () => {
                     {achievement.icon}
                   </div>
                   <span
-                    className="font-display text-[16px] font-medium tracking-wide text-foreground/80 group-hover:text-foreground transition-colors z-10"
+                    className="font-display text-base font-semibold tracking-tight text-foreground/90 group-hover:text-foreground transition-colors z-10"
                     style={{ transform: "translateZ(30px)" }}
                   >
                     {achievement.title}
@@ -209,7 +209,7 @@ const Achievements = () => {
 
                   {achievement.subtitle && (
                     <span
-                      className="font-body text-[13px] text-muted-foreground mt-1 z-10"
+                      className="font-body text-xs text-muted-foreground mt-1.5 z-10"
                       style={{ transform: "translateZ(25px)" }}
                     >
                       {achievement.subtitle}
@@ -237,26 +237,26 @@ const Achievements = () => {
         open={!!selectedCert}
         onOpenChange={(open) => !open && setSelectedCert(null)}
       >
-        <DialogContent className="max-w-5xl w-[95vw] h-[88vh] flex flex-col p-0 bg-[#0c0a1d]/98 backdrop-blur-2xl border border-white/15 rounded-[24px] shadow-[0_24px_64px_rgba(0,0,0,0.85),inset_0_1px_1px_rgba(255,255,255,0.15)] overflow-hidden">
+        <DialogContent className="max-w-5xl w-[95vw] h-[88vh] flex flex-col p-0 dialog-glass">
           {selectedCert?.certificate && (
             <>
 
-              <div className="px-6 py-4 bg-[#090714]/95 border-b border-white/10 shrink-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pr-14">
+              <div className="px-6 py-4 bg-background/95 border-b border-white/10 shrink-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pr-14">
                 <div>
                   <div className="flex items-center gap-2 mb-1">
                     <ShieldCheck size={15} className="text-primary" />
-                    <span className="text-[11px] font-display uppercase tracking-[0.15em] text-primary font-semibold">
+                    <span className="eyebrow-label text-primary font-semibold">
                       {selectedCert.certificate.credentialBadge || "Verified Credential"}
                     </span>
                     <span className="text-white/30">•</span>
-                    <span className="text-[11px] text-foreground/60 font-display">
+                    <span className="font-mono text-[11px] text-muted-foreground">
                       Mohammad Tahsin Ferdous
                     </span>
                   </div>
-                  <DialogTitle className="font-display text-[18px] sm:text-[20px] font-bold tracking-tight text-foreground">
+                  <DialogTitle className="font-display text-lg sm:text-xl font-bold tracking-tight text-foreground">
                     {selectedCert.title}
                   </DialogTitle>
-                  <DialogDescription className="text-xs text-foreground/50 font-display mt-0.5">
+                  <DialogDescription className="text-xs text-muted-foreground font-body mt-0.5">
                     {selectedCert.subtitle ? `${selectedCert.subtitle} • ` : ""}Official achievement certificate.
                   </DialogDescription>
                 </div>
@@ -294,7 +294,7 @@ const Achievements = () => {
               </div>
 
 
-              <div className="flex-1 w-full min-h-0 relative bg-[#070510] p-2 sm:p-4">
+              <div className="flex-1 w-full min-h-0 relative bg-background p-2 sm:p-4">
                 <div className="w-full h-full rounded-xl overflow-hidden border border-white/10 shadow-[inset_0_2px_8px_rgba(0,0,0,0.8)] bg-black/70 flex items-center justify-center relative">
                   {selectedCert.certificate.type === "image" ? (
                     <div className="w-full h-full flex items-center justify-center p-2 sm:p-4 overflow-auto">
@@ -305,41 +305,37 @@ const Achievements = () => {
                       />
                     </div>
                   ) : (
-                    <>
-                      <object
-                        data={`${selectedCert.certificate.url}#toolbar=0&navpanes=0&view=Fit`}
-                        type="application/pdf"
-                        className="w-full h-full rounded-xl pointer-events-none"
+                    <object
+                      data={`${selectedCert.certificate.url}#toolbar=0&navpanes=0&view=Fit`}
+                      type="application/pdf"
+                      className="w-full h-full rounded-xl"
+                    >
+                      <iframe
+                        src={`${selectedCert.certificate.url}#toolbar=0&navpanes=0&view=Fit`}
+                        title={selectedCert.title}
+                        className="w-full h-full rounded-xl border-0"
                       >
-                        <iframe
-                          src={`${selectedCert.certificate.url}#toolbar=0&navpanes=0&view=Fit`}
-                          title={selectedCert.title}
-                          className="w-full h-full rounded-xl border-0 pointer-events-none"
-                        >
-                          <div className="p-8 text-center flex flex-col items-center justify-center h-full gap-4">
-                            <p className="text-foreground/70 font-display text-sm">
-                              PDF preview is not supported directly in this browser.
-                            </p>
-                            <a
-                              href={selectedCert.certificate.url}
-                              download={selectedCert.certificate.fileName}
-                              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-primary text-primary-foreground font-display text-sm font-semibold"
-                            >
-                              <Download size={16} />
-                              <span>Download Certificate PDF</span>
-                            </a>
-                          </div>
-                        </iframe>
-                      </object>
-
-                      <div className="absolute inset-0 z-10 cursor-none" />
-                    </>
+                        <div className="p-8 text-center flex flex-col items-center justify-center h-full gap-4">
+                          <p className="text-muted-foreground font-body text-sm">
+                            PDF preview is not supported directly in this browser.
+                          </p>
+                          <a
+                            href={selectedCert.certificate.url}
+                            download={selectedCert.certificate.fileName}
+                            className="btn-primary"
+                          >
+                            <Download size={16} />
+                            <span>Download Certificate PDF</span>
+                          </a>
+                        </div>
+                      </iframe>
+                    </object>
                   )}
                 </div>
               </div>
 
 
-              <div className="px-6 py-3 bg-[#090714]/90 border-t border-white/10 shrink-0 flex flex-wrap items-center justify-between text-xs text-foreground/50 font-display gap-2">
+              <div className="px-6 py-3 bg-background/95 border-t border-white/10 shrink-0 flex flex-wrap items-center justify-between text-xs text-muted-foreground font-body gap-2">
                 <span>{selectedCert.certificate.label}</span>
                 <div className="flex items-center gap-2">
                   {selectedCert.certificate.postUrl && (

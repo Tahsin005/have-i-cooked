@@ -2,7 +2,7 @@ import { ExternalLink, Github } from 'lucide-react';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { prefersReducedMotion } from '@/hooks/useGSAP';
+import { prefersReducedMotion, motionInitialStyle } from '@/hooks/useGSAP';
 import SectionHeader from './SectionHeader';
 import affpilot1 from '@/assets/project-ss/affpilot-1.png'
 import affpilot2 from '@/assets/project-ss/affpilot-2.png'
@@ -91,7 +91,7 @@ const ProjectImageSlider = ({ images, projectName }: ProjectImageSliderProps) =>
               style={{
                 width: i === current ? '20px' : '6px',
                 height: '6px',
-                background: i === current ? 'var(--primary, #9231E8)' : 'rgba(255,255,255,0.5)',
+                background: i === current ? 'hsl(var(--primary))' : 'rgba(255,255,255,0.5)',
               }}
               aria-label={`Go to screenshot ${i + 1}`}
             />
@@ -112,7 +112,7 @@ const Projects = () => {
   const projects = [
     {
       name: "Socially",
-      tech: ["nextjs", "tailwindcss", "postgresql", "prisma", "tanstack-query","typescript"],
+      tech: ["Next.js", "Tailwind CSS", "PostgreSQL", "Prisma", "TanStack Query", "TypeScript"],
       description:
         "A modern, feature-rich social network and direct messaging app built with Next.js 16 App Router, React 19, Prisma, and PostgreSQL. Features real-time DMs with read receipts, dual cursor-paginated feeds, interactive polls, multi-emoji reactions, @mentions, global search, and Clerk authentication.",
       link: "https://socially-orcin.vercel.app/",
@@ -121,7 +121,7 @@ const Projects = () => {
     },
     {
       name: "AffPilot",
-      tech: ["react", "tailwindcss", "django", "postgresql"],
+      tech: ["React", "Tailwind CSS", "Django", "PostgreSQL"],
       description:
         "AffPilot is an AI-powered content automation platform for creators and agencies. I worked on backend and integrations, implementing Shopify publishing and building a centralized payment system to handle transactions across AffPilot's suite of products.",
       link: "https://affpilot.com/",
@@ -129,7 +129,7 @@ const Projects = () => {
     },
     {
       name: "Job Application Tracker",
-      tech: ["nextjs", "tailwindcss", "mongodb", "redis", "recaptcha"],
+      tech: ["Next.js", "Tailwind CSS", "MongoDB", "Redis", "reCAPTCHA"],
       description:
         "An all-in-one AI career workspace designed to streamline the job hunt from lead discovery to offer negotiation. Built on Next.js 16, React 19, and MongoDB, it features interactive drag-and-drop pipelines, ATS compatibility scoring, instant AI generation of cover letters and LinkedIn outreach, interview journey logging, pipeline velocity analytics, and a tiered credit system with local payment integration.",
       link: "https://job-application-tracker-site.vercel.app",
@@ -138,7 +138,7 @@ const Projects = () => {
     },
     {
       name: "iBuiltThis",
-      tech: ["nextjs", "tailwindcss", "postgresql", "clerk", "drizzle"],
+      tech: ["Next.js", "Tailwind CSS", "PostgreSQL", "Clerk", "Drizzle"],
       description:
         "A community platform for creators to showcase their apps, AI tools, SaaS products, and creative projects. Authentic launches, real builders, genuine feedback.",
       link: "https://ibuiltthis-three.vercel.app/",
@@ -147,7 +147,7 @@ const Projects = () => {
     },
     {
       name: "E-Commerce Microservices",
-      tech: ["express", "gRPC", "redis", "rabbitmq", "docker", "node.js"],
+      tech: ["Express", "gRPC", "Redis", "RabbitMQ", "Docker", "Node.js"],
       description:
         "A production-grade E-Commerce backend built with a Node.js microservices architecture. Features gRPC for high-performance inter-service communication, RabbitMQ for async event-driven messaging, Redis caching for low-latency responses, and a centralized API Gateway — all containerized with Docker for seamless deployment.",
       source: "https://github.com/Tahsin005/ecommerce-microservices",
@@ -155,7 +155,7 @@ const Projects = () => {
     },
     {
       name: "RAG Search Engine",
-      tech: ["python", "sentence-transformers", "google-genai", "nltk", "numpy", "pillow"],
+      tech: ["Python", "Sentence Transformers", "Google GenAI", "NLTK", "NumPy", "Pillow"],
       description:
         "A comprehensive Retrieval-Augmented Generation search engine implementing keyword (BM25/TF-IDF), semantic (sentence-transformers), and hybrid (Reciprocal Rank Fusion) search paradigms. Integrates Google GenAI (Gemini/Gemma) and CLIP embeddings for multimodal image-to-text queries and context-aware conversational responses with accurate source citations.",
       source: "https://github.com/Tahsin005/rag-search-engine",
@@ -163,7 +163,7 @@ const Projects = () => {
     },
     {
       name: "Northwind",
-      tech: ["react", "tailwind", "express", "postgres", "polar payment", "stream"],
+      tech: ["React", "Tailwind CSS", "Express", "PostgreSQL", "Polar", "Stream"],
       description:
         "Northwind is a high-performance, full-stack e-commerce platform designed for modern retail. It seamlessly integrates product management, secure checkout, and real-time customer support via chat and video calls, providing a premium experience for both customers and administrators.",
       link: "https://northwind-kappa.vercel.app/",
@@ -172,7 +172,7 @@ const Projects = () => {
     },
     {
       name: "StoreIt",
-      tech: ["nextjs", "tailwindcss", "appwrite", "react-dropzone", "shadcn"],
+      tech: ["Next.js", "Tailwind CSS", "Appwrite", "React Dropzone", "shadcn/ui"],
       description:
         "StoreIt is a modern, full-stack cloud storage solution built with Next.js 16, TypeScript, and Appwrite. It offers a secure, intuitive platform for users to upload, manage, and share files with a premium user experience. Features include secure email-based OTP authentication, real-time upload progress, drag-and-drop file management, shareable public links, and a comprehensive dashboard for file organization and retrieval.",
       link: "https://storeit-jet.vercel.app/",
@@ -181,7 +181,7 @@ const Projects = () => {
     },
     {
       name: "Realtime Weather Dashboard",
-      tech: ["react", "tailwindcss", "typescript", "open-weather-map-api", "zod", "tanstack-query", "leaflet"],
+      tech: ["React", "Tailwind CSS", "TypeScript", "OpenWeatherMap", "Zod", "TanStack Query", "Leaflet"],
       description:
         "A high-performance, interactive weather dashboard that delivers real-time meteorological data, forecasts, and air quality indices. It features an interactive cartographic map with dynamic weather overlays and a responsive, beautifully crafted UI with seamless light/dark mode support.",
       link: "https://realtime-weather-dashboard-delta.vercel.app/",
@@ -190,7 +190,7 @@ const Projects = () => {
     },
     {
       name: "World Atlas",
-      tech: ["react", "tailwindcss", "country-rest-api"],
+      tech: ["React", "Tailwind CSS", "REST Countries API"],
       description:
         "A high-performance, modern cartographic intelligence dashboard built with React and the REST Countries API. Engineered with a futuristic Liquid Glass design language, World Atlas delivers an immersive planetary registry featuring real-time atmospheric telemetry, multi-node currency exchange dynamics, interactive geospatial coordinate mapping, and zero-latency orbital scanning with offline resilience.",
       link: "https://wrldatlas.vercel.app/",
@@ -199,7 +199,7 @@ const Projects = () => {
     },
     {
       name: "Nike Landing Page",
-      tech: ["react", "tailwindcss"],
+      tech: ["React", "Tailwind CSS"],
       description:
         "A sleek, responsive e-commerce landing page inspired by Nike's branding. Built with React.js and Tailwind CSS, it showcases advanced layout techniques, reusable components, and modern UI design tailored for all screen sizes.",
       link: "https://nike-mocha-delta.vercel.app/",
@@ -457,20 +457,20 @@ const Projects = () => {
             <div
               key={index}
               className="project-card"
-              style={{ opacity: 0 }}
+              style={motionInitialStyle()}
             >
               <div className="glass-card glass-shimmer glass-hover flex flex-col group rounded-2xl h-full overflow-hidden border border-white/10 transition-all duration-500">
                 <ProjectImageSlider images={project.images} projectName={project.name} />
 
                 <div className="flex flex-col flex-1 p-6">
                   <div className="flex justify-between items-start mb-3">
-                    <h3 className="font-display text-[18px] md:text-[19px] font-semibold leading-[1.3] text-foreground group-hover:text-primary transition-colors">
+                    <h3 className="card-title leading-[1.3] group-hover:text-primary transition-colors">
                       {project.name}
                     </h3>
                     <div className="flex gap-2 shrink-0 ml-2">
-                      {(project as any).source && (
+                      {project.source && (
                         <a
-                          href={(project as any).source}
+                          href={project.source}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="btn-icon"
@@ -493,7 +493,7 @@ const Projects = () => {
                     </div>
                   </div>
 
-                  <p className="font-body text-[14px] font-normal leading-relaxed text-muted-foreground mb-5 flex-1">
+                  <p className="font-body text-sm font-normal leading-relaxed text-muted-foreground mb-5 flex-1">
                     {project.description}
                   </p>
 
@@ -502,7 +502,7 @@ const Projects = () => {
                       <span
                         key={techIndex}
                         className="tech-tag"
-                        style={{ opacity: 0, transform: 'scale(0)' }}
+                        style={motionInitialStyle({ opacity: 0, transform: 'scale(0)' })}
                       >
                         {tech}
                       </span>
@@ -513,28 +513,26 @@ const Projects = () => {
             </div>
           ))}
         </div>
-      </div>
 
-      <div className="section-shell">
-        <div className="max-w-6xl mx-auto relative z-10">
-          <div ref={funHeaderRef} className="mt-8 mb-16 text-center" style={{ opacity: 0 }}>
+        <div className="mt-28">
+          <div ref={funHeaderRef} className="mb-14 text-center" style={motionInitialStyle()}>
             <h3 className="font-display text-[clamp(32px,6vw,56px)] font-bold tracking-tight mb-4">
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/50">Fun & Cool </span>
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary/90 to-primary/50">Experiments</span>
+              <span className="bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/70">Fun & Cool </span>
+              <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary via-purple-400 to-accent-3">Experiments</span>
             </h3>
             <div className="w-16 h-[2px] mx-auto mb-4 bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
-            <p className="font-display text-[17px] md:text-[20px] text-foreground/60 max-w-2xl mx-auto">
+            <p className="section-subtitle">
               Smaller projects, CLI tools, and creative experiments I've worked on.
             </p>
           </div>
 
-          <div ref={funGridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-24">
+          <div ref={funGridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-28">
             {funProjects.map((project, index) => (
-              <div key={index} className="fun-card" style={{ opacity: 0 }}>
+              <div key={index} className="fun-card" style={motionInitialStyle()}>
                 <div className="glass-card glass-hover p-6 rounded-2xl h-full flex flex-col group border border-white/10 transition-all duration-500 relative overflow-hidden">
                   <div className="relative z-10 flex flex-col h-full">
                     <div className="flex justify-between items-start mb-4">
-                      <h4 className="font-display text-[18px] md:text-[20px] font-semibold tracking-tight text-foreground group-hover:text-primary transition-colors">
+                      <h4 className="card-title group-hover:text-primary transition-colors">
                         {project.name}
                       </h4>
                       <div className="flex gap-2">
@@ -549,9 +547,9 @@ const Projects = () => {
                             <Github size={17} />
                           </a>
                         )}
-                        {(project as any).link && (
+                        {project.link && (
                           <a
-                            href={(project as any).link}
+                            href={project.link}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="btn-icon"
@@ -562,7 +560,7 @@ const Projects = () => {
                         )}
                       </div>
                     </div>
-                    <p className="font-body text-[14px] leading-relaxed text-muted-foreground mb-6 flex-1">
+                    <p className="font-body text-sm leading-relaxed text-muted-foreground mb-6 flex-1">
                       {project.description}
                     </p>
                     <div className="flex flex-wrap gap-2">
@@ -581,24 +579,24 @@ const Projects = () => {
             ))}
           </div>
 
-          <div ref={osHeaderRef} className="mt-20 mb-16 text-center" style={{ opacity: 0 }}>
+          <div ref={osHeaderRef} className="mb-14 text-center" style={motionInitialStyle()}>
             <h3 className="font-display text-[clamp(32px,6vw,56px)] font-bold tracking-tight mb-4">
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/50">Open </span>
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary/90 to-primary/50">Source</span>
+              <span className="bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/70">Open </span>
+              <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary via-purple-400 to-accent-3">Source</span>
             </h3>
             <div className="w-16 h-[2px] mx-auto mb-4 bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
-            <p className="font-display text-[17px] md:text-[20px] text-foreground/60 max-w-2xl mx-auto">
+            <p className="section-subtitle">
               Open-source tools, developer utilities, and community contributions.
             </p>
           </div>
 
           <div ref={openSourceGridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {openSourceProjects.map((project, index) => (
-              <div key={index} className="os-card" style={{ opacity: 0 }}>
+              <div key={index} className="os-card" style={motionInitialStyle()}>
                 <div className="glass-card glass-hover p-6 rounded-2xl h-full flex flex-col group border border-white/10 transition-all duration-500 relative overflow-hidden">
                   <div className="relative z-10 flex flex-col h-full">
                     <div className="flex justify-between items-start mb-4">
-                      <h4 className="font-display text-[18px] md:text-[20px] font-semibold tracking-tight text-foreground group-hover:text-primary transition-colors">
+                      <h4 className="card-title group-hover:text-primary transition-colors">
                         {project.name}
                       </h4>
                       <div className="flex gap-2">
@@ -613,20 +611,9 @@ const Projects = () => {
                             <Github size={17} />
                           </a>
                         )}
-                        {(project as any).link && (
-                          <a
-                            href={(project as any).link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="btn-icon"
-                            title="Live Demo"
-                          >
-                            <ExternalLink size={17} />
-                          </a>
-                        )}
                       </div>
                     </div>
-                    <p className="font-body text-[14px] leading-relaxed text-muted-foreground mb-6 flex-1">
+                    <p className="font-body text-sm leading-relaxed text-muted-foreground mb-6 flex-1">
                       {project.description}
                     </p>
                     <div className="flex flex-wrap gap-2">

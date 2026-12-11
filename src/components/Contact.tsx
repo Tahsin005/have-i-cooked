@@ -189,7 +189,7 @@ const Contact = () => {
                     value={form.name}
                     onChange={handleChange}
                     placeholder="Your name"
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 font-body text-sm text-foreground focus:outline-none focus:border-primary/60 focus:ring-2 focus:ring-primary/20 placeholder:text-muted-foreground/60 transition-all"
+                    className="w-full h-11 bg-white/5 border border-white/10 rounded-lg px-3.5 font-body text-sm text-foreground focus:outline-none focus:border-primary/60 focus:ring-2 focus:ring-primary/20 placeholder:text-muted-foreground/60 transition-all"
                   />
                 </div>
                 <div className="form-field">
@@ -204,7 +204,7 @@ const Contact = () => {
                     value={form.email}
                     onChange={handleChange}
                     placeholder="your.email@example.com"
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 font-body text-sm text-foreground focus:outline-none focus:border-primary/60 focus:ring-2 focus:ring-primary/20 placeholder:text-muted-foreground/60 transition-all"
+                    className="w-full h-11 bg-white/5 border border-white/10 rounded-lg px-3.5 font-body text-sm text-foreground focus:outline-none focus:border-primary/60 focus:ring-2 focus:ring-primary/20 placeholder:text-muted-foreground/60 transition-all"
                   />
                 </div>
                 <div className="form-field flex-1 flex flex-col">
@@ -219,7 +219,7 @@ const Contact = () => {
                     value={form.message}
                     onChange={handleChange}
                     placeholder="Your message..."
-                    className="w-full flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 font-body text-sm text-foreground focus:outline-none focus:border-primary/60 focus:ring-2 focus:ring-primary/20 placeholder:text-muted-foreground/60 resize-none transition-all"
+                    className="w-full flex-1 bg-white/5 border border-white/10 rounded-lg px-3.5 py-3 font-body text-sm text-foreground focus:outline-none focus:border-primary/60 focus:ring-2 focus:ring-primary/20 placeholder:text-muted-foreground/60 resize-none transition-all"
                   ></textarea>
                 </div>
               </div>
@@ -227,7 +227,7 @@ const Contact = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="submit-btn btn-primary w-full !py-3.5 group/btn"
+                className="submit-btn btn-primary w-full h-11 group/btn"
               >
                 {loading ? (
                   <Loader2 className="animate-spin" size={18} />

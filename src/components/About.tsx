@@ -111,7 +111,7 @@ const About = () => {
               </div>
             </div>
 
-            <div className="about-card glass-card p-6 rounded-2xl border-primary/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4" style={motionInitialStyle()}>
+            <div className="about-card glass-card p-6 rounded-2xl border-white/[0.08] hover:border-white/[0.16] flex flex-col sm:flex-row sm:items-center justify-between gap-4" style={motionInitialStyle()}>
               <div className="flex items-start gap-3.5">
                 <div className="card-icon-box">
                   <FileText size={19} strokeWidth={1.8} />
@@ -157,7 +157,7 @@ const About = () => {
                   </ul>
                   <div className="flex flex-wrap gap-1.5">
                     {job.tech.map((tech) => (
-                      <span key={tech} className="tech-tag !text-[11px] !px-2.5 !py-0.5">
+                      <span key={tech} className="tech-tag !px-2.5 !py-0.5">
                         {tech}
                       </span>
                     ))}

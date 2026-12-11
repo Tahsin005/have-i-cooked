@@ -30,8 +30,8 @@ const ScrollToTop = () => {
       onClick={scrollToTop}
       className={cn(
         "fixed bottom-6 left-6 z-40 p-3 rounded-full transition-all duration-300",
-        "glass-panel border border-primary/20 hover:border-primary/50",
-        "shadow-lg hover:shadow-primary/20 hover:-translate-y-1",
+        "glass-panel border border-white/[0.08] hover:border-white/20",
+        "shadow-lg hover:-translate-y-1",
         "group active:scale-95",
         isVisible 
           ? "opacity-100 translate-y-0 pointer-events-auto animate-in fade-in zoom-in duration-300" 

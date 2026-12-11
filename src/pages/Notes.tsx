@@ -12,7 +12,6 @@ import {
   List,
   Check,
   Copy,
-  BookOpen,
   HardDrive,
   FolderArchive,
   Layers,
@@ -125,7 +124,7 @@ const Notes = () => {
               className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xl p-1"
               title="Return to Home Portfolio"
             >
-              <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:border-primary/50 group-hover:scale-105 transition-all">
+              <div className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center group-hover:border-white/20 group-hover:scale-105 transition-all">
                 <img
                   src={tahsinLogo}
                   alt="MD. Tahsin Ferdous"
@@ -135,7 +134,7 @@ const Notes = () => {
             </Link>
 
             <div className="hidden md:flex items-center gap-2">
-              <span className="px-2.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-mono border border-primary/20">
+              <span className="px-2.5 py-1 rounded-full bg-white/[0.04] text-foreground/80 type-caption border border-white/[0.08]">
                 Notes
               </span>
               <span className="text-xs text-muted-foreground font-display">
@@ -161,14 +160,14 @@ const Notes = () => {
 
         <div className="relative mb-10 sm:mb-12 border-b border-white/[0.08] pb-8">
           <div className="section-label mb-2">Archive</div>
-          <h1 className="text-3xl sm:text-5xl font-display font-bold tracking-tight text-foreground max-w-3xl leading-[1.15]">
+          <h1 className="type-h1 text-foreground max-w-3xl">
             Engineering Notes &amp;{" "}
             <span className="text-accent-3">
               Systems Library
             </span>
           </h1>
 
-          <p className="mt-3 font-body text-base sm:text-lg text-muted-foreground max-w-2xl leading-relaxed">
+          <p className="mt-3 type-p-lg text-muted-foreground max-w-2xl">
             System design blueprints, backend architecture guides, and computer science references.
           </p>
         </div>
@@ -185,7 +184,7 @@ const Notes = () => {
                 placeholder="Search notes by title, topic, tags, or filename..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-white/20 focus:border-primary/60 focus:bg-white/[0.06] text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary transition-all duration-200"
+                className="w-full h-11 pl-10 pr-10 rounded-lg bg-white/[0.04] border border-white/10 hover:border-white/20 focus:border-primary/60 focus:bg-white/[0.06] text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary transition-all duration-200"
               />
               {searchQuery && (
                 <button
@@ -200,7 +199,7 @@ const Notes = () => {
 
 
             <div className="flex items-center gap-2 self-end md:self-auto">
-              <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs">
+              <div className="flex items-center gap-1.5 h-11 px-3 rounded-lg bg-white/[0.04] border border-white/10 text-xs">
                 <ArrowUpDown className="w-3.5 h-3.5 text-muted-foreground" />
                 <span className="text-muted-foreground hidden sm:inline">Sort:</span>
                 <select
@@ -225,13 +224,13 @@ const Notes = () => {
               </div>
 
 
-              <div className="flex items-center bg-white/[0.04] border border-white/10 rounded-xl p-0.5">
+              <div className="flex items-center h-11 bg-white/[0.04] border border-white/10 rounded-lg p-1">
                 <button
                   id="view-mode-grid"
                   onClick={() => setViewMode("grid")}
-                  className={`p-2 rounded-lg transition-all ${viewMode === "grid"
-                      ? "bg-primary text-primary-foreground shadow"
-                      : "text-muted-foreground hover:text-foreground"
+                  className={`w-9 h-9 flex items-center justify-center rounded-md transition-all ${viewMode === "grid"
+                    ? "bg-primary text-primary-foreground shadow"
+                    : "text-muted-foreground hover:text-foreground"
                     }`}
                   title="Grid View"
                 >
@@ -240,9 +239,9 @@ const Notes = () => {
                 <button
                   id="view-mode-list"
                   onClick={() => setViewMode("list")}
-                  className={`p-2 rounded-lg transition-all ${viewMode === "list"
-                      ? "bg-primary text-primary-foreground shadow"
-                      : "text-muted-foreground hover:text-foreground"
+                  className={`w-9 h-9 flex items-center justify-center rounded-md transition-all ${viewMode === "list"
+                    ? "bg-primary text-primary-foreground shadow"
+                    : "text-muted-foreground hover:text-foreground"
                     }`}
                   title="List View"
                 >
@@ -261,16 +260,16 @@ const Notes = () => {
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-display whitespace-nowrap transition-all duration-200 flex items-center gap-2 ${isSelected
-                      ? "bg-primary text-primary-foreground font-medium shadow-md shadow-primary/20 scale-105"
-                      : "bg-white/[0.04] text-muted-foreground hover:text-foreground hover:bg-white/[0.08] border border-white/5"
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-display whitespace-nowrap transition-colors duration-200 flex items-center gap-2 ${isSelected
+                    ? "bg-primary text-primary-foreground font-medium shadow-sm"
+                    : "bg-white/[0.04] text-muted-foreground hover:text-foreground hover:bg-white/[0.08] border border-white/5"
                     }`}
                 >
                   <span>{cat}</span>
                   <span
-                    className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono ${isSelected
-                        ? "bg-white/20 text-white"
-                        : "bg-white/5 text-muted-foreground"
+                    className={`px-1.5 py-0.2 rounded-full type-caption ${isSelected
+                      ? "bg-white/20 text-white"
+                      : "bg-white/5 text-muted-foreground"
                       }`}
                   >
                     {count}
@@ -308,10 +307,10 @@ const Notes = () => {
             <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mx-auto mb-4 text-muted-foreground">
               <Search className="w-7 h-7" />
             </div>
-            <h3 className="text-lg font-display font-semibold text-foreground mb-2">
+            <h3 className="type-h5 text-foreground mb-2">
               No matching PDF documents found
             </h3>
-            <p className="text-sm text-muted-foreground max-w-sm mx-auto mb-6">
+            <p className="type-p-sm text-muted-foreground max-w-sm mx-auto mb-6">
               Try adjusting your search terms or selecting a different category filter.
             </p>
             <button
@@ -330,35 +329,33 @@ const Notes = () => {
             {filteredNotes.map((note) => (
               <div
                 key={note.id}
-                className="group relative glass-card rounded-2xl p-6 border border-white/5 hover:border-primary/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/10 flex flex-col justify-between"
+                className="group relative glass-card rounded-2xl p-6 border border-white/5 hover:border-primary/40 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl flex flex-col justify-between"
               >
                 <div>
 
                   <div className="flex items-start justify-between gap-2 mb-4">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-primary/10 text-primary text-[11px] font-mono border border-primary/20">
-                      <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+                    <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-white/[0.04] text-foreground/80 type-caption border border-white/[0.08]">
                       {note.category}
                     </span>
 
-                    <span className="text-[11px] font-mono text-muted-foreground bg-white/[0.04] px-2 py-0.5 rounded border border-white/5">
+                    <span className="type-caption text-muted-foreground bg-white/[0.04] px-2 py-0.5 rounded border border-white/5">
                       {note.sizeFormatted}
                     </span>
                   </div>
 
 
-                  <h3 className="font-display font-bold text-lg text-foreground group-hover:text-primary transition-colors leading-snug mb-2 line-clamp-2">
+                  <h3 className="type-h5 text-foreground group-hover:text-primary transition-colors mb-2 line-clamp-2">
                     {note.title}
                   </h3>
 
 
                   {note.author && (
-                    <div className="flex items-center gap-2 text-xs text-muted-foreground mb-3 font-body">
-                      <BookOpen className="w-3.5 h-3.5 text-primary/70 shrink-0" />
+                    <div className="flex items-center gap-2 type-p-sm text-muted-foreground mb-3">
                       <span className="truncate">{note.author}</span>
                       {note.readTimeEstimate && (
                         <>
                           <span className="text-white/20">•</span>
-                          <span className="text-[11px] font-mono opacity-80">
+                          <span className="type-caption opacity-80">
                             {note.readTimeEstimate}
                           </span>
                         </>
@@ -367,7 +364,7 @@ const Notes = () => {
                   )}
 
 
-                  <p className="font-body text-xs text-muted-foreground leading-relaxed mb-4 line-clamp-3">
+                  <p className="type-p-sm text-muted-foreground mb-4 line-clamp-3">
                     {note.description}
                   </p>
 
@@ -376,13 +373,13 @@ const Notes = () => {
                     {note.tags.slice(0, 3).map((tag) => (
                       <span
                         key={tag}
-                        className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/[0.03] text-foreground/70 border border-white/5"
+                        className="type-caption px-2 py-0.5 rounded bg-white/[0.03] text-foreground/70 border border-white/5"
                       >
                         #{tag}
                       </span>
                     ))}
                     {note.tags.length > 3 && (
-                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded text-muted-foreground">
+                      <span className="type-caption px-1.5 py-0.5 rounded text-muted-foreground">
                         +{note.tags.length - 3}
                       </span>
                     )}
@@ -393,7 +390,7 @@ const Notes = () => {
 
                   <div
                     onClick={(e) => handleCopyFilename(note.id, note.filename, e)}
-                    className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-black/40 border border-white/5 mb-4 text-[11px] font-mono text-foreground/60 hover:text-foreground cursor-pointer hover:border-white/20 transition-all group/fn"
+                    className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.06] mb-4 type-caption text-foreground/60 hover:text-foreground cursor-pointer hover:border-white/15 transition-all group/fn"
                     title="Click to copy filename"
                   >
                     <span className="truncate pr-2">{note.filename}</span>
@@ -413,7 +410,7 @@ const Notes = () => {
                   <div className="flex items-center gap-2 pt-2 border-t border-white/5">
                     <button
                       onClick={() => setPreviewPdf(note)}
-                      className="btn-primary flex-1 !py-2 !px-3 !text-xs"
+                      className="btn-primary flex-1 h-10 !px-3 !text-xs"
                     >
                       <Eye className="w-3.5 h-3.5" />
                       <span>Preview</span>
@@ -448,7 +445,7 @@ const Notes = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-white/5 bg-white/[0.02] text-[11px] font-mono text-muted-foreground uppercase tracking-wider">
+                  <tr className="border-b border-white/5 bg-white/[0.02] type-caption text-muted-foreground uppercase">
                     <th className="py-3 px-4">Document</th>
                     <th className="py-3 px-4 hidden md:table-cell">Category</th>
                     <th className="py-3 px-4 hidden sm:table-cell">Size</th>
@@ -464,7 +461,7 @@ const Notes = () => {
                     >
                       <td className="py-4 px-4">
                         <div className="flex items-start gap-3">
-                          <div className="w-9 h-9 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 mt-0.5 group-hover:border-primary/50 transition-colors">
+                          <div className="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center shrink-0 mt-0.5 group-hover:border-white/20 transition-colors">
                             <FileText className="w-4 h-4 text-primary" />
                           </div>
                           <div className="min-w-0">
@@ -483,7 +480,7 @@ const Notes = () => {
                       </td>
 
                       <td className="py-4 px-4 hidden md:table-cell">
-                        <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-mono bg-primary/10 text-primary border border-primary/20">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded type-caption bg-white/[0.04] text-foreground/80 border border-white/[0.08]">
                           {note.category}
                         </span>
                       </td>
@@ -541,17 +538,17 @@ const Notes = () => {
               <div className="px-6 py-4 bg-background/95 border-b border-white/10 flex flex-wrap items-center justify-between gap-4 shrink-0 pr-14">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-primary/10 text-primary border border-primary/20">
+                    <span className="px-2 py-0.5 rounded type-caption bg-white/[0.04] text-foreground/80 border border-white/[0.08]">
                       {previewPdf.category}
                     </span>
-                    <span className="text-[11px] font-mono text-muted-foreground">
+                    <span className="type-caption text-muted-foreground">
                       {previewPdf.sizeFormatted}
                     </span>
                   </div>
-                  <DialogTitle className="font-display text-base sm:text-lg font-bold text-foreground truncate max-w-xl">
+                  <DialogTitle className="type-h5 text-foreground truncate max-w-xl">
                     {previewPdf.title}
                   </DialogTitle>
-                  <DialogDescription className="text-xs font-mono text-muted-foreground truncate">
+                  <DialogDescription className="type-caption text-muted-foreground truncate">
                     {previewPdf.filename}
                   </DialogDescription>
                 </div>
@@ -617,7 +614,7 @@ const Notes = () => {
               </div>
 
 
-              <div className="px-6 py-2.5 bg-background/95 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-muted-foreground shrink-0">
+              <div className="px-6 py-2.5 bg-background/95 border-t border-white/10 flex items-center justify-between type-caption text-muted-foreground shrink-0">
                 <span className="truncate">
                   {previewPdf.author ? `Source: ${previewPdf.author}` : "Engineering Archive"}
                 </span>

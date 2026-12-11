@@ -32,38 +32,38 @@ const Navigation = ({ isMenuOpen, setIsMenuOpen }: NavigationProps) => {
       const dock = dockRef.current!;
       const icons = dock.querySelectorAll('.dock-icon');
 
-      // Dock springs up from bottom
+      // Dock settles in cleanly from bottom
       gsap.fromTo(
         dock,
         {
-          y: 80,
+          y: 24,
           opacity: 0,
-          scale: 0.8,
+          scale: 0.96,
         },
         {
           y: 0,
           opacity: 1,
           scale: 1,
-          duration: 0.8,
-          delay: 1.5, // Delay to let hero animations play first
-          ease: 'elastic.out(1, 0.6)',
+          duration: 0.5,
+          delay: 0.45,
+          ease: 'power3.out',
         }
       );
 
-      // Icons stagger in with scale
+      // Icons stagger in smoothly
       gsap.fromTo(
         icons,
         {
-          scale: 0,
+          scale: 0.85,
           opacity: 0,
         },
         {
           scale: 1,
           opacity: 1,
-          duration: 0.5,
-          stagger: 0.05,
-          delay: 1.8,
-          ease: 'back.out(2)',
+          duration: 0.35,
+          stagger: 0.03,
+          delay: 0.55,
+          ease: 'power2.out',
         }
       );
     });
@@ -102,11 +102,11 @@ const Navigation = ({ isMenuOpen, setIsMenuOpen }: NavigationProps) => {
       <nav className={`fixed bottom-8 left-1/2 -translate-x-1/2 z-50 transition-all duration-500 hidden md:block ${scrolled ? 'opacity-100 translate-y-0' : 'opacity-100'}`}>
         <div
           ref={dockRef}
-          className="glass-card px-4 py-3 rounded-full flex items-center gap-2 border border-primary/20 hover:border-primary/50 transition-colors shadow-2xl backdrop-blur-2xl bg-background/70"
+          className="glass-card px-4 py-3 rounded-full flex items-center gap-2 border border-white/[0.08] hover:border-white/[0.16] transition-colors shadow-2xl backdrop-blur-2xl bg-background/70"
           style={motionInitialStyle()}
         >
           <div
-            className="dock-icon cursor-pointer group flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 hover:bg-primary/20 transition-all hover:-translate-y-2 duration-300"
+            className="dock-icon cursor-pointer group flex items-center justify-center w-12 h-12 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] transition-all hover:-translate-y-1 duration-200"
             onClick={() => scrollToSection("hero")}
             style={motionInitialStyle()}
           >
@@ -121,11 +121,11 @@ const Navigation = ({ isMenuOpen, setIsMenuOpen }: NavigationProps) => {
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className="dock-icon group relative flex flex-col items-center justify-center w-12 h-12 rounded-2xl hover:bg-white/5 transition-all hover:-translate-y-3 hover:scale-110 duration-300"
+                className="dock-icon group relative flex flex-col items-center justify-center w-12 h-12 rounded-2xl hover:bg-white/5 transition-all hover:-translate-y-1 hover:scale-105 duration-200"
                 style={motionInitialStyle()}
               >
                 <Icon className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
-                <span className="absolute -top-12 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all bg-popover text-popover-foreground text-[10px] py-1 px-3 rounded-full font-display tracking-widest pointer-events-none border border-border whitespace-nowrap shadow-xl">
+                <span className="absolute -top-12 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all bg-popover text-popover-foreground type-caption py-1 px-3 rounded-full pointer-events-none border border-border whitespace-nowrap shadow-xl">
                   {item.label}
                 </span>
                 <div className="absolute -bottom-2 w-1 h-1 rounded-full bg-primary opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -137,11 +137,11 @@ const Navigation = ({ isMenuOpen, setIsMenuOpen }: NavigationProps) => {
 
           <Link
             to="/notes"
-            className="dock-icon group relative flex flex-col items-center justify-center w-12 h-12 rounded-2xl hover:bg-white/5 transition-all hover:-translate-y-3 hover:scale-110 duration-300"
+            className="dock-icon group relative flex flex-col items-center justify-center w-12 h-12 rounded-2xl hover:bg-white/5 transition-all hover:-translate-y-1 hover:scale-105 duration-200"
             style={motionInitialStyle()}
           >
             <FileText className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
-            <span className="absolute -top-12 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all bg-popover text-popover-foreground text-[10px] py-1 px-3 rounded-full font-display tracking-widest pointer-events-none border border-border whitespace-nowrap shadow-xl">
+            <span className="absolute -top-12 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all bg-popover text-popover-foreground type-caption py-1 px-3 rounded-full pointer-events-none border border-border whitespace-nowrap shadow-xl">
               NOTES
             </span>
             <div className="absolute -bottom-2 w-1 h-1 rounded-full bg-primary opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -179,7 +179,7 @@ const Navigation = ({ isMenuOpen, setIsMenuOpen }: NavigationProps) => {
                 <button
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
-                  className="w-full flex items-center gap-4 text-left font-display text-[13px] font-medium tracking-[0.1em] text-foreground/90 hover:text-primary transition-colors uppercase py-4 px-4 rounded-xl hover:bg-white/5"
+                  className="w-full flex items-center gap-4 text-left type-p-sm font-display font-medium tracking-[0.08em] text-foreground/90 hover:text-primary transition-colors uppercase py-3.5 px-4 rounded-xl hover:bg-white/5"
                 >
                   <Icon className="w-5 h-5" />
                   {item.label}
@@ -189,7 +189,7 @@ const Navigation = ({ isMenuOpen, setIsMenuOpen }: NavigationProps) => {
             <Link
               to="/notes"
               onClick={() => setIsMenuOpen(false)}
-              className="w-full flex items-center gap-4 text-left font-display text-[13px] font-medium tracking-[0.1em] text-foreground/90 hover:text-primary transition-colors uppercase py-4 px-4 rounded-xl hover:bg-white/5 border-t border-white/10 mt-2 pt-4"
+              className="w-full flex items-center gap-4 text-left type-p-sm font-display font-medium tracking-[0.08em] text-foreground/90 hover:text-primary transition-colors uppercase py-3.5 px-4 rounded-xl hover:bg-white/5 border-t border-white/10 mt-2 pt-4"
             >
               <FileText className="w-5 h-5" />
               NOTES LIBRARY

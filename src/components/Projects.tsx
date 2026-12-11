@@ -460,7 +460,7 @@ const Projects = () => {
 
                   <div className="flex flex-wrap gap-1.5 mt-auto">
                     {project.tech.map((tech) => (
-                      <span key={tech} className="tech-tag !text-[11px] !px-2.5 !py-0.5">
+                      <span key={tech} className="tech-tag !px-2.5 !py-0.5">
                         {tech}
                       </span>
                     ))}
@@ -516,7 +516,7 @@ const Projects = () => {
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {project.tech.map((tech) => (
-                      <span key={tech} className="tech-tag !text-[11px] !px-2.5 !py-0.5">
+                      <span key={tech} className="tech-tag !px-2.5 !py-0.5">
                         {tech}
                       </span>
                     ))}
@@ -564,7 +564,7 @@ const Projects = () => {
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {project.tech.map((tech) => (
-                      <span key={tech} className="tech-tag !text-[11px] !px-2.5 !py-0.5">
+                      <span key={tech} className="tech-tag !px-2.5 !py-0.5">
                         {tech}
                       </span>
                     ))}

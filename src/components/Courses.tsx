@@ -103,7 +103,7 @@ const Courses = () => {
                             {courseData.institution}
                           </span>
                           <span className="text-white/30">•</span>
-                          <span className="font-mono text-[11px] font-medium bg-white/5 text-foreground/80 px-2.5 py-0.5 rounded-full border border-white/10">
+                          <span className="type-caption bg-white/5 text-foreground/80 px-2.5 py-0.5 rounded-full border border-white/10">
                             {courseData.batch}
                           </span>
                         </div>
@@ -113,7 +113,7 @@ const Courses = () => {
                       </div>
                     </div>
 
-                    <div className="flex items-center font-mono text-[11px] font-medium text-foreground/80 bg-white/5 px-3.5 py-1.5 rounded-full w-fit border border-white/10 flex-shrink-0 shadow-sm">
+                    <div className="flex items-center type-caption text-foreground/80 bg-white/5 px-3.5 py-1.5 rounded-full w-fit border border-white/10 flex-shrink-0 shadow-sm">
                       <Calendar size={13} className="mr-1.5 text-primary" />
                       {courseData.period}
                     </div>
@@ -173,7 +173,7 @@ const Courses = () => {
                     <span>Download PDF</span>
                   </a>
 
-                  <div className="ml-auto hidden sm:inline-flex items-center gap-1.5 font-display text-[11px] font-medium tracking-wide bg-emerald-400/10 text-emerald-400 px-3 py-1 rounded-full border border-emerald-400/20">
+                  <div className="ml-auto hidden sm:inline-flex items-center gap-1.5 type-caption bg-emerald-400/10 text-emerald-400 px-3 py-1 rounded-full border border-emerald-400/20">
                     <ShieldCheck size={13} />
                     <span>Verified Credential</span>
                   </div>
@@ -198,7 +198,7 @@ const Courses = () => {
                             PhiCast
                           </span>
                           <span className="text-white/30">•</span>
-                          <span className="font-mono text-[11px] font-medium bg-white/5 text-foreground/80 px-2.5 py-0.5 rounded-full border border-white/10">
+                          <span className="type-caption bg-white/5 text-foreground/80 px-2.5 py-0.5 rounded-full border border-white/10">
                             Episode 09
                           </span>
                         </div>
@@ -208,7 +208,7 @@ const Courses = () => {
                       </div>
                     </div>
 
-                    <span className="eyebrow-label text-primary bg-primary/10 border border-primary/20 px-3 py-1 rounded-full flex items-center gap-1.5 flex-shrink-0">
+                    <span className="eyebrow-label text-foreground/80 bg-white/[0.04] border border-white/[0.08] px-3 py-1 rounded-full flex items-center gap-1.5 flex-shrink-0">
                       Podcast
                     </span>
                   </div>
@@ -228,7 +228,7 @@ const Courses = () => {
 
                   <div className="flex flex-wrap items-center gap-2 pt-1">
                     <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-body">
-                      <span className="text-muted-foreground text-[10px] uppercase tracking-wider font-semibold font-display">
+                      <span className="text-muted-foreground type-caption uppercase">
                         Host:
                       </span>
                       <a
@@ -243,7 +243,7 @@ const Courses = () => {
                     </div>
 
                     <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-body">
-                      <span className="text-muted-foreground text-[10px] uppercase tracking-wider font-semibold font-display">
+                      <span className="text-muted-foreground type-caption uppercase">
                         Guest:
                       </span>
                       <span className="text-foreground/90 font-medium">
@@ -295,7 +295,7 @@ const Courses = () => {
                   Verified Credential
                 </span>
                 <span className="text-white/30">•</span>
-                <span className="font-mono text-[11px] text-muted-foreground">
+                <span className="type-caption text-muted-foreground">
                   Phitron Batch 3
                 </span>
               </div>

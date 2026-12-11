@@ -402,7 +402,7 @@ function ChatMessage({ msg }: { msg: Message }) {
     <div className={`flex gap-2 ${isUser ? "flex-row-reverse" : "flex-row"}`}>
       {!isUser && <BotAvatar />}
       <div
-        className={`max-w-[80%] px-3.5 py-2.5 rounded-2xl font-body text-[13px] leading-relaxed shadow-md ${
+        className={`max-w-[80%] px-3.5 py-2.5 rounded-2xl type-p-sm shadow-md ${
           isUser 
             ? "rounded-tr-sm text-primary-foreground bg-gradient-to-r from-primary to-accent-3 border border-primary/40 shadow-[0_2px_12px_hsl(var(--primary)/0.3)]" 
             : "rounded-tl-sm text-foreground/95 bg-card/90 border border-white/15 shadow-[0_2px_8px_rgba(0,0,0,0.4)]"
@@ -444,7 +444,7 @@ function OptionButton({
   return (
     <button
       onClick={onClick}
-      className="w-full text-left font-body text-[12.5px] px-3.5 py-2.5 rounded-xl flex items-center gap-2.5
+      className="w-full text-left type-p-sm px-3.5 py-2.5 rounded-xl flex items-center gap-2.5
         text-foreground/90 transition-all duration-300
         bg-card/80 border border-white/15 hover:bg-secondary/80 hover:border-primary/50 hover:text-foreground
         hover:shadow-[0_4px_16px_hsl(var(--primary)/0.2)] active:scale-[0.98] shadow-sm"
@@ -673,7 +673,7 @@ const Chatbot = () => {
           </div>
           <div className="flex-1 min-w-0">
             <p className="font-display text-sm font-semibold text-foreground leading-tight">TahBot</p>
-            <p className="font-body text-[11px] text-muted-foreground leading-tight flex items-center gap-1.5">
+            <p className="type-caption text-muted-foreground leading-tight flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block" />
               Q&amp;A Assistant
             </p>

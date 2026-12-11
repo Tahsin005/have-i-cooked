@@ -168,7 +168,7 @@ const Achievements = () => {
                     <div className="card-icon-box">
                       {achievement.icon}
                     </div>
-                    <span className="font-mono text-[11px] text-primary bg-primary/10 border border-primary/20 px-2.5 py-1 rounded-full inline-flex items-center gap-1.5 group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                    <span className="type-caption text-foreground/80 bg-white/[0.04] border border-white/[0.08] px-2.5 py-1 rounded-full inline-flex items-center gap-1.5 group-hover:border-white/[0.18] transition-colors">
                       <Eye size={12} />
                       Certificate
                     </span>
@@ -226,7 +226,7 @@ const Achievements = () => {
                       {selectedCert.certificate.credentialBadge || "Verified Credential"}
                     </span>
                     <span className="text-white/30">•</span>
-                    <span className="font-mono text-[11px] text-muted-foreground">
+                    <span className="type-caption text-muted-foreground">
                       Mohammad Tahsin Ferdous
                     </span>
                   </div>

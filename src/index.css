@@ -88,9 +88,13 @@
   h1,
   h2,
   h3,
-  h4 {
+  h4,
+  h5 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+  }
+
+  h6 {
+    font-family: var(--font-body);
   }
 }
 
@@ -146,32 +150,109 @@
     @apply py-20 md:py-24 px-4 md:px-8 relative;
   }
 
+  /* Crisp Systems Type Scale (Option A) */
+  .type-h1 {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+
+  .type-h2 {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 4vw, 36px);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+  }
+
+  .type-h3 {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .type-h4 {
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+
+  .type-h5 {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+
+  .type-h6 {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0em;
+  }
+
+  .type-p-lg {
+    font-family: var(--font-body);
+    font-size: 1.125rem;
+    font-weight: 400;
+    line-height: 1.6;
+    letter-spacing: -0.005em;
+  }
+
+  .type-p-md {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.6;
+    letter-spacing: 0em;
+  }
+
+  .type-p-sm {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0em;
+  }
+
+  .type-caption {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.06em;
+  }
+
   .section-label {
-    @apply font-mono text-xs font-medium tracking-[0.14em] uppercase text-primary/90;
+    @apply type-caption uppercase text-primary/90;
   }
 
   .section-title {
-    @apply font-display text-foreground;
-    font-size: clamp(30px, 4.5vw, 48px);
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1.1;
+    @apply type-h2 text-foreground;
   }
 
   .section-subtitle {
-    @apply font-body text-base md:text-[17px] text-muted-foreground max-w-2xl leading-relaxed;
+    @apply type-p-lg text-muted-foreground max-w-2xl;
   }
 
   .card-title {
-    @apply font-display text-lg md:text-xl font-semibold tracking-tight text-foreground;
+    @apply type-h5 text-foreground;
   }
 
   .eyebrow-label {
-    @apply font-display text-[11px] font-medium tracking-[0.15em];
+    @apply type-caption;
   }
 
   .meta-label {
-    @apply font-mono text-[11px] uppercase tracking-wider text-muted-foreground;
+    @apply type-caption uppercase text-muted-foreground;
   }
 
   .dialog-glass {
@@ -180,7 +261,7 @@
   }
 
   .hero-tag {
-    @apply font-display text-[11px] font-medium uppercase tracking-[0.15em] text-primary flex items-center gap-3;
+    @apply type-caption uppercase text-primary flex items-center gap-3;
   }
 
   .glass-panel {
